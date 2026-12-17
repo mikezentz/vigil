@@ -12,12 +12,25 @@ import json
 import math
 import sys
 
-P_MIN = 950.0
-P_MAX = 1050.0
 B_REF = 0.09
-ONSET_THRESHOLD = 0.30
-Q = [0.05, 0.12, 0.19, 0.29, 0.49]
-WIND_W = [5.2, 3.2, -1.1, -5.2, -11.5, -7.3, -3.2, 0.9]  # N NE E SE S SW W NW
+
+# Chance of precipitation in the next 6 hours: one logistic formula, trained on dry
+# hours at 30 places worldwide (ERA5, 2023-24) and checked on 12 other places (2025).
+# It has no location, wind-direction or calendar terms.
+POP_INTERCEPT = -2.3492
+POP_P_SL = -0.0469       # sea-level pressure - 1013.25 hPa
+POP_DP3 = 0.0549         # pressure change over 3 h, hPa
+POP_T = 0.0334           # temperature, degC
+POP_SPREAD = -0.1008     # temperature - dew point
+POP_DT24 = 0.0210        # temperature - temperature 24 h ago
+POP_CLOUD = 1.4676       # cloud cover 0..1
+POP_CLOUD24 = 0.2173     # cloud cover 24 h ago
+POP_WIND = -0.0884       # wind, m/s
+POP_GUST = 0.0723        # gust, m/s
+POP_DAY = 0.6075         # 1 in daylight
+POP_LOGIT_B = 0.4320     # logit of the local wet share
+ONSET_THRESHOLD = 0.24   # predict precipitation at or above this chance
+ONSET_SOON = 0.65        # at or above this chance it usually starts within ~2 h, else ~3 h
 
 
 def rnd(x):
@@ -41,33 +54,12 @@ def sea_level(ps, z, t):
     return ps * (1.0 - 0.0065 * z / (t + 0.0065 * z + 273.15)) ** -5.257
 
 
-def wind_term(theta, v, south):
-    if theta is None or v < 0.5:
-        return 0.0
-    if south:
-        theta += 180.0
-    return WIND_W[int(((theta % 360.0) + 22.5) % 360.0 // 45.0)]
-
-
-def outlook_level(p, r, cloud, w, summer):
-    s = 0.0
-    if summer:
-        s = 3.2 if r >= 0.1 else -3.2 if r <= -0.1 else 0.0
-    pz = 950.0 + 100.0 * (p - P_MIN) / (P_MAX - P_MIN) + w + s
-    if r >= 0.1:
-        z = rnd(0.1740 * (1031.40 - pz))
-        lvl = 0 if z <= 4 else 1 if z <= 7 else 2 if z <= 10 else 3 if z <= 12 else 4
-    elif r <= -0.1:
-        z = rnd(0.1553 * (1029.95 - pz))
-        lvl = 0 if z <= 1 else 1 if z <= 3 else 2 if z == 4 else 3 if z == 5 else 4
-    else:
-        z = rnd(0.2314 * (1030.81 - pz))
-        lvl = 0 if z <= 3 else 1 if z <= 7 else 2 if z <= 10 else 3 if z <= 12 else 4
-    if cloud > 0.85 and r <= -0.1:
-        lvl = min(lvl + 1, 4)
-    if cloud < 0.25:
-        lvl = max(lvl - 1, 0)
-    return lvl
+def precip_chance(p, dp3, t, td, t24, cloud, cloud24, wind, gust, dark, b):
+    x = (POP_INTERCEPT + POP_P_SL * (p - 1013.25) + POP_DP3 * dp3 + POP_T * t
+         + POP_SPREAD * (t - td) + POP_DT24 * (t - t24) + POP_CLOUD * cloud
+         + POP_CLOUD24 * cloud24 + POP_WIND * wind + POP_GUST * gust
+         + (0.0 if dark else POP_DAY) + POP_LOGIT_B * logit(b))
+    return sigmoid(x)
 
 
 def precip_type(tw, code=None):
@@ -101,8 +93,7 @@ def compute(i):
     t, td, v, theta = i["T"], i["Td"], i["V"], i.get("theta")
     c, r_now, c24, th = i["C"], i["r"], i["C24"], i["Th"]
     b = clamp(i.get("b", B_REF), 0.01, 0.9)
-    dark, south, month = i["dark"], i["south"], i["month"]
-    summer = (month >= 10 or month <= 3) if south else (4 <= month <= 9)
+    dark = i["dark"]
 
     # 1. Pressure
     p = sea_level(i["ps"], i["z"], t)
@@ -127,25 +118,18 @@ def compute(i):
             if typ[h] == "RAIN":
                 typ[h] = "DRIZZLE"
 
-    # 1-3, 6. Hourly pressure, sky, outlook level, chance
-    w = wind_term(theta, v, south)
-    p_h, c_h, lvl, pop, cum = [p], [clamp(c, 0.0, 1.0)], [None], [None], [0.0]
-    dry = 1.0
-    for h in range(1, 7):
-        p_h.append(p + 5.0 * rate * (1.0 - math.exp(-h / 5.0)))
-        r_h = rate * math.exp(-h / 5.0)
-        c_h.append(clamp(c - 0.1 * rate * h, 0.0, 1.0))
-        lvl.append(outlook_level(p_h[h], r_h, c_h[h], w, summer))
-        pop.append(sigmoid(logit(Q[lvl[h]]) + logit(b) - logit(B_REF)))
-        dry *= (1.0 - pop[h]) ** (1.0 / 6.0)
-        cum.append(1.0 - dry)
-
+    # 2-3. Chance of precipitation in the next 6 h, and when it is likely to start.
+    # The chance says little about timing: in testing, onsets clustered 2-3 h out.
+    p6 = precip_chance(p, p - p3, t, min(td, t), th[0], clamp(c, 0.0, 1.0),
+                       clamp(c24, 0.0, 1.0), v, gust, dark, b)
     onset = None
-    if r_now <= 0:
-        for h in range(1, 7):
-            if cum[h] >= ONSET_THRESHOLD:
-                onset = h
-                break
+    if r_now <= 0 and p6 >= ONSET_THRESHOLD:
+        onset = 2 if p6 >= ONSET_SOON else 3
+
+    # 6. Sky
+    c_h = [clamp(c, 0.0, 1.0)]
+    for h in range(1, 7):
+        c_h.append(clamp(c - 0.1 * rate * h, 0.0, 1.0))
 
     fog = [dark and v < 2.0 and (t_h[h] - td_h[h]) < 1.0 for h in range(0, 7)]
     wind_up = abs(3.0 * rate) >= 3.0
@@ -200,20 +184,14 @@ def compute(i):
                 text = "%s %s" % (with_severity(sev, typ[h]), hrs(h))
                 break
         if text is None:
-            for h in range(3, 7):
-                if lvl[h] <= 1 and rate >= 0.1:
-                    text = "%s ENDING %s" % (typ[0], hrs(h))
-                    break
-        if text is None:
             text = with_severity(sev, typ[0])
             if typ[0] == "SNOW":
                 depth = rnd(snow_mm / 25.4) if imperial else rnd(snow_mm / 10.0)
                 if depth >= 1:
                     text += " +%d%s" % (depth, "IN" if imperial else "CM")
     elif onset is not None:
-        pp = pop[onset]
-        sev = ("HEAVY" if rate <= -1.0 or pp >= 0.70
-               else "MODERATE" if rate <= -0.5 or pp >= 0.50 else "LIGHT")
+        sev = ("HEAVY" if rate <= -1.0 or p6 >= 0.70
+               else "MODERATE" if rate <= -0.5 or p6 >= 0.50 else "LIGHT")
         text = "%s %s" % (with_severity(sev, typ[onset]), hrs(onset))
     elif fog[0]:
         text = "FOG"
@@ -256,8 +234,7 @@ def compute(i):
     return {
         "text": text, "lines": lines,
         "p": round(p, 2), "R": round(rate, 3),
-        "L": lvl[1:], "pop": [round(x, 3) for x in pop[1:]],
-        "cum": [round(x, 3) for x in cum[1:]], "onset": onset,
+        "p6": round(p6, 4), "onset": onset,
         "T": [round(x, 2) for x in t_h[1:]], "type": typ,
         "C": [round(x, 2) for x in c_h[1:]],
         "storm": storm, "snow_mm": round(snow_mm, 1), "wind_up": wind_up,
@@ -344,6 +321,10 @@ CASES = [
     case("multi_storm_and_rain", r=3.0, C=1.0, ps=1002.0, ps3=1002.0, ltD=45.0, ltV=18.0),
     case("multi_capped_at_three", T=1.5, Td=-1.0, V=11.0, C=0.9, ps=1000.0, ps3=1003.6,
          theta=135.0, Th=[4.0, 3.0, 2.0, 1.0, 0.0, -1.0, -2.0], b=0.15, ltD=45.0, ltV=18.0),
+    case("high_chance_starts_sooner", Td=9.8, C=1.0, C24=1.0, ps=990.0, ps3=992.0, b=0.4,
+         gust=10.0),
+    case("moderate_chance_by_humidity", Td=9.0, C=0.95, C24=0.6, ps=1008.0, ps3=1008.6, b=0.2),
+    case("night_lowers_chance", Td=9.0, C=0.95, C24=0.6, ps=1008.0, ps3=1008.6, b=0.2, dark=True),
     case("multi_freeze_and_clouds", T=2.0, Td=-3.0, C=0.45, ps=1030.0, ps3=1031.8, theta=0.0,
          b=0.03, Th=[5.0, 4.0, 3.0, 2.0, 1.0, 0.0, -1.0]),
 ]
@@ -356,8 +337,8 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--table":
         for cs in out:
             o = cs["out"]
-            print("%-32s %-28s p=%7.2f R=%+.2f L=%s cum6=%.2f onset=%s" % (
-                cs["name"], o["text"], o["p"], o["R"], o["L"], o["cum"][-1], o["onset"]))
+            print("%-32s %-44s p=%7.2f R=%+.2f chance=%.2f onset=%s" % (
+                cs["name"], " | ".join(o["lines"]), o["p"], o["R"], o["p6"], o["onset"]))
     else:
         json.dump(out, sys.stdout, indent=1)
         print()

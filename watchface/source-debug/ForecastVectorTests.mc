@@ -4,7 +4,7 @@ import Toybox.Test;
 
 module ForecastVectorTests {
 
-    function check(logger as Logger, inp as Dictionary, text as String, levels as Array, onset as Number, p as Double, r as Double) as Boolean {
+    function check(logger as Logger, inp as Dictionary, text as String, chance as Double, onset as Number, p as Double, r as Double) as Boolean {
         var res = VigilForecast.compute(inp);
         var joined = "";
         var ln = res["lines"] as Array;
@@ -12,20 +12,16 @@ module ForecastVectorTests {
             joined += (j > 0 ? "|" : "") + (ln[j] as String);
         }
         var ok = joined.equals(text) && (res["onset"] as Number) == onset;
-        var got = res["L"] as Array;
-        for (var i = 0; i < 6; i++) {
-            if ((got[i] as Number) != (levels[i] as Number)) {
-                ok = false;
-            }
-        }
+        var got = res["p6"] as Double;
+        var dc = got - chance;
         var dp = (res["p"] as Double) - p;
         var dr = (res["R"] as Double) - r;
-        if (dp > 0.02d || dp < -0.02d || dr > 0.002d || dr < -0.002d) {
+        if (dc > 0.0005d || dc < -0.0005d || dp > 0.02d || dp < -0.02d || dr > 0.002d || dr < -0.002d) {
             ok = false;
         }
         if (!ok) {
-            logger.error("want '" + text + "' L=" + levels.toString() + " onset=" + onset.toString()
-                + " got '" + joined + "' L=" + got.toString() + " onset=" + res["onset"].toString()
+            logger.error("want '" + text + "' chance=" + chance.toString() + " onset=" + onset.toString()
+                + " got '" + joined + "' chance=" + got.toString() + " onset=" + res["onset"].toString()
                 + " p=" + res["p"].toString() + " R=" + res["R"].toString());
         }
         return ok;
@@ -34,318 +30,336 @@ module ForecastVectorTests {
     (:test)
     function steady_partly_cloudy(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.4d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "PARTLY CLOUDY", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "PARTLY CLOUDY", 0.0781d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function clear_sunny_day(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.05d, "r" => 0.0d, "C24" => 0.05d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1028.0d, "ps3" => 1028.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLEAR AND SUNNY", [0, 0, 0, 0, 0, 0], 0, 1028.0d, 0.0d);
+            "CLEAR AND SUNNY", 0.0249d, 0, 1028.0d, 0.0d);
     }
 
     (:test)
     function clear_night(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => -5.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.05d, "r" => 0.0d, "C24" => 0.05d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => true, "south" => false, "month" => 12.0d, "ps" => 1028.0d, "ps3" => 1028.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLEAR", [0, 0, 0, 0, 0, 0], 0, 1028.0d, 0.0d);
+            "CLEAR", 0.0056d, 0, 1028.0d, 0.0d);
     }
 
     (:test)
     function overcast_steady(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.95d, "r" => 0.0d, "C24" => 0.95d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1022.0d, "ps3" => 1022.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "OVERCAST", [0, 0, 0, 0, 0, 0], 0, 1022.0d, 0.0d);
+            "OVERCAST", 0.1335d, 0, 1022.0d, 0.0d);
     }
 
     (:test)
     function cloudy_steady(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.75d, "r" => 0.0d, "C24" => 0.75d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1024.0d, "ps3" => 1024.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLOUDY", [0, 0, 0, 0, 0, 0], 0, 1024.0d, 0.0d);
+            "CLOUDY", 0.0911d, 0, 1024.0d, 0.0d);
     }
 
     (:test)
     function slow_fall_rain_late(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 180.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1004.0d, "ps3" => 1005.5d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "MODERATE RAIN IN 4HRS", [4, 4, 4, 4, 4, 4], 4, 1004.0d, -0.5d);
+            "OVERCAST", 0.214d, 0, 1004.0d, -0.5d);
     }
 
     (:test)
     function fast_fall_heavy_rain(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 180.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.2d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 996.0d, "ps3" => 1000.5d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "HEAVY RAIN IN 2HRS|WIND INCREASING", [4, 4, 4, 4, 4, 4], 2, 996.0d, -1.5d);
+            "HEAVY RAIN IN 3HRS|WIND INCREASING", 0.334d, 3, 996.0d, -1.5d);
     }
 
     (:test)
     function fall_snow_cold(logger as Logger) as Boolean {
         return check(logger, {"T" => -4.0d, "Td" => -6.0d, "V" => 3.0d, "theta" => 135.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [-4.0d, -4.5d, -5.0d, -5.5d, -6.0d, -6.0d, -6.5d], "b" => 0.15d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1000.0d, "ps3" => 1003.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "HEAVY SNOW IN 3HRS|WIND INCREASING", [4, 4, 4, 4, 4, 4], 3, 1000.0d, -1.0d);
+            "HEAVY SNOW IN 3HRS|WIND INCREASING", 0.267d, 3, 1000.0d, -1.0d);
     }
 
     (:test)
     function fall_mix_near_zero(logger as Logger) as Boolean {
         return check(logger, {"T" => 2.5d, "Td" => 1.0d, "V" => 3.0d, "theta" => 135.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.15d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1000.0d, "ps3" => 1003.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "HEAVY SLEET IN 3HRS|WIND INCREASING", [4, 4, 4, 4, 4, 4], 3, 1000.0d, -1.0d);
+            "HEAVY SLEET IN 3HRS|WIND INCREASING", 0.289d, 3, 1000.0d, -1.0d);
     }
 
     (:test)
     function wet_climate_light(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 225.0d, "C" => 0.7d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.35d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1012.0d, "ps3" => 1012.6d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "MODERATE RAIN IN 3HRS", [2, 2, 2, 1, 1, 1], 3, 1012.0d, -0.2d);
+            "CLOUDY", 0.2336d, 0, 1012.0d, -0.2d);
     }
 
     (:test)
     function dry_climate_no_rain(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 180.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1004.0d, "ps3" => 1005.5d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "OVERCAST", [4, 4, 4, 4, 4, 4], 0, 1004.0d, -0.5d);
+            "OVERCAST", 0.1415d, 0, 1004.0d, -0.5d);
     }
 
     (:test)
     function raining_now_steady(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 180.0d, "C" => 1.0d, "r" => 1.2d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1002.0d, "ps3" => 1002.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "LIGHT RAIN", [2, 2, 2, 2, 2, 2], 0, 1002.0d, 0.0d);
+            "LIGHT RAIN", 0.2733d, 0, 1002.0d, 0.0d);
     }
 
     (:test)
     function heavy_rain_now(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 180.0d, "C" => 1.0d, "r" => 9.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 998.0d, "ps3" => 1000.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "HEAVY RAIN", [4, 4, 4, 4, 4, 4], 0, 998.0d, -0.667d);
+            "HEAVY RAIN", 0.289d, 0, 998.0d, -0.667d);
     }
 
     (:test)
     function heavy_snow_now(logger as Logger) as Boolean {
         return check(logger, {"T" => -5.0d, "Td" => -6.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 3.0d, "C24" => 0.4d, "Th" => [-5.0d, -5.0d, -5.5d, -5.5d, -6.0d, -6.0d, -6.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1000.0d, "ps3" => 1001.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "HEAVY SNOW +7CM", [4, 4, 4, 4, 4, 4], 0, 1000.0d, -0.333d);
+            "HEAVY SNOW +7CM", 0.2817d, 0, 1000.0d, -0.333d);
     }
 
     (:test)
     function rain_turning_to_snow(logger as Logger) as Boolean {
         return check(logger, {"T" => 3.5d, "Td" => 2.5d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 2.0d, "C24" => 0.4d, "Th" => [6.0d, 4.5d, 3.0d, 1.5d, 0.5d, 0.0d, -0.5d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1001.0d, "ps3" => 1002.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "LIGHT SLEET IN 3HRS", [4, 4, 4, 4, 4, 4], 0, 1001.0d, -0.333d);
+            "LIGHT SLEET IN 3HRS", 0.3204d, 0, 1001.0d, -0.333d);
     }
 
     (:test)
     function rain_ending_rising(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 315.0d, "C" => 0.9d, "r" => 0.8d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1026.0d, "ps3" => 1021.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "RAIN ENDING IN 3HRS|WIND INCREASING", [0, 0, 0, 0, 0, 0], 0, 1026.0d, 1.667d);
+            "LIGHT RAIN|WIND INCREASING", 0.1217d, 0, 1026.0d, 1.667d);
     }
 
     (:test)
     function fog_now(logger as Logger) as Boolean {
         return check(logger, {"T" => 3.0d, "Td" => 2.6d, "V" => 1.0d, "theta" => 0.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => true, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1030.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "FOG", [0, 0, 0, 0, 0, 0], 0, 1030.0d, 0.0d);
+            "FOG", 0.0239d, 0, 1030.0d, 0.0d);
     }
 
     (:test)
     function fog_later(logger as Logger) as Boolean {
         return check(logger, {"T" => 5.0d, "Td" => 2.5d, "V" => 1.0d, "theta" => 0.0d, "C" => 0.2d, "r" => 0.0d, "C24" => 0.2d, "Th" => [5.0d, 4.0d, 3.0d, 2.0d, 1.0d, 0.5d, 0.0d], "b" => 0.09d, "dark" => true, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1030.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "FOG IN 3HRS", [0, 0, 0, 0, 0, 0], 0, 1030.0d, 0.0d);
+            "FOG IN 3HRS", 0.0199d, 0, 1030.0d, 0.0d);
     }
 
     (:test)
     function wind_increasing_rise(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.1d, "r" => 0.0d, "C24" => 0.1d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1032.0d, "ps3" => 1028.5d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "WIND INCREASING", [0, 0, 0, 0, 0, 0], 0, 1032.0d, 1.167d);
+            "WIND INCREASING", 0.0271d, 0, 1032.0d, 1.167d);
     }
 
     (:test)
     function clouds_arriving(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.45d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1031.8d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLOUDS IN 3HRS", [0, 0, 0, 0, 0, 0], 0, 1030.0d, -0.6d);
+            "CLOUDS IN 3HRS", 0.0241d, 0, 1030.0d, -0.6d);
     }
 
     (:test)
     function clearing_sky(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.5d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1027.6d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLEARING IN 4HRS", [0, 0, 0, 0, 0, 0], 0, 1030.0d, 0.8d);
+            "CLEARING IN 4HRS", 0.0525d, 0, 1030.0d, 0.8d);
     }
 
     (:test)
     function storm_now(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.4d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => 9.0d, "ltV" => 0.0d},
-            "THUNDERSTORM", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "THUNDERSTORM", 0.0781d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function storm_approaching(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.4d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => 45.0d, "ltV" => 18.0d},
-            "THUNDERSTORM IN 3HRS", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "THUNDERSTORM IN 3HRS", 0.0781d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function storm_receding(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.4d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => 45.0d, "ltV" => -10.0d},
-            "PARTLY CLOUDY", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "PARTLY CLOUDY", 0.0781d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function storm_too_slow(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.4d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => 60.0d, "ltV" => 5.0d},
-            "PARTLY CLOUDY", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "PARTLY CLOUDY", 0.0781d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function mountain_station(logger as Logger) as Boolean {
         return check(logger, {"T" => -2.0d, "Td" => -8.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 842.0d, "ps3" => 842.0d, "z" => 1609.0d, "z3" => 1609.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "PARTLY CLOUDY", [0, 0, 0, 0, 0, 0], 0, 1027.35d, 0.0d);
+            "PARTLY CLOUDY", 0.0209d, 0, 1027.35d, 0.0d);
     }
 
     (:test)
     function mountain_falling(logger as Logger) as Boolean {
         return check(logger, {"T" => -2.0d, "Td" => -4.0d, "V" => 3.0d, "theta" => 90.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [-2.0d, -2.5d, -3.0d, -3.5d, -4.0d, -4.5d, -5.0d], "b" => 0.12d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 838.0d, "ps3" => 841.0d, "z" => 1609.0d, "z3" => 1609.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "WIND INCREASING", [2, 2, 2, 2, 2, 2], 0, 1022.47d, -1.22d);
+            "WIND INCREASING", 0.1048d, 0, 1022.47d, -1.22d);
     }
 
     (:test)
     function climbed_300m_no_weather_change(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.4d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 965.0d, "ps3" => 1000.0d, "z" => 420.0d, "z3" => 120.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "PARTLY CLOUDY", [1, 1, 1, 1, 1, 1], 0, 1014.93d, 0.12d);
+            "PARTLY CLOUDY", 0.0798d, 0, 1014.93d, 0.12d);
     }
 
     (:test)
     function southern_summer_fall(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => true, "month" => 1.0d, "ps" => 1003.0d, "ps3" => 1005.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "MODERATE RAIN IN 4HRS", [4, 4, 4, 4, 4, 4], 4, 1003.0d, -0.667d);
+            "OVERCAST", 0.2173d, 0, 1003.0d, -0.667d);
     }
 
     (:test)
     function northern_summer_rise(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 315.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 7.0d, "ps" => 1015.0d, "ps3" => 1013.5d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLEARING IN 2HRS", [0, 0, 0, 0, 0, 0], 0, 1015.0d, 0.5d);
+            "CLEARING IN 2HRS", 0.0736d, 0, 1015.0d, 0.5d);
     }
 
     (:test)
     function calm_wind(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 0.2d, "theta" => 180.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1004.0d, "ps3" => 1005.5d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "OVERCAST", [3, 3, 3, 3, 3, 3], 0, 1004.0d, -0.5d);
+            "OVERCAST", 0.2217d, 0, 1004.0d, -0.5d);
     }
 
     (:test)
     function drizzle_now_by_rate(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 180.0d, "C" => 1.0d, "r" => 0.3d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1008.0d, "ps3" => 1008.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "DRIZZLE", [2, 2, 2, 2, 2, 2], 0, 1008.0d, 0.0d);
+            "DRIZZLE", 0.2211d, 0, 1008.0d, 0.0d);
     }
 
     (:test)
     function drizzle_now_by_code(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 180.0d, "C" => 1.0d, "r" => 1.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1008.0d, "ps3" => 1008.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "wc" => [53.0d, 53.0d, 53.0d, 53.0d, 53.0d, 53.0d, 53.0d]},
-            "DRIZZLE", [2, 2, 2, 2, 2, 2], 0, 1008.0d, 0.0d);
+            "DRIZZLE", 0.2211d, 0, 1008.0d, 0.0d);
     }
 
     (:test)
     function drizzle_forecast_by_code(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 180.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1004.0d, "ps3" => 1005.5d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "wc" => [3.0d, 3.0d, 3.0d, 51.0d, 51.0d, 51.0d, 51.0d]},
-            "DRIZZLE IN 4HRS", [4, 4, 4, 4, 4, 4], 4, 1004.0d, -0.5d);
+            "OVERCAST", 0.214d, 0, 1004.0d, -0.5d);
     }
 
     (:test)
     function freezing_rain_now(logger as Logger) as Boolean {
         return check(logger, {"T" => -1.0d, "Td" => -2.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 1.5d, "C24" => 0.4d, "Th" => [-1.0d, -1.0d, -1.0d, -1.0d, -1.0d, -1.0d, -1.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1005.0d, "ps3" => 1005.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "wc" => [66.0d, 66.0d, 66.0d, 66.0d, 66.0d, 66.0d, 66.0d]},
-            "FREEZING RAIN", [1, 1, 1, 1, 1, 1], 0, 1005.0d, 0.0d);
+            "FREEZING RAIN", 0.2724d, 0, 1005.0d, 0.0d);
     }
 
     (:test)
     function freezing_rain_forecast(logger as Logger) as Boolean {
         return check(logger, {"T" => -1.0d, "Td" => -2.0d, "V" => 3.0d, "theta" => 135.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [-1.0d, -1.0d, -1.0d, -1.0d, -1.0d, -1.0d, -1.0d], "b" => 0.15d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1000.0d, "ps3" => 1003.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "wc" => [3.0d, 3.0d, 3.0d, 66.0d, 66.0d, 66.0d, 66.0d]},
-            "FREEZING RAIN IN 3HRS|WIND INCREASING", [4, 4, 4, 4, 4, 4], 3, 1000.0d, -1.0d);
+            "FREEZING RAIN IN 3HRS|WIND INCREASING", 0.3081d, 3, 1000.0d, -1.0d);
     }
 
     (:test)
     function freezing_drizzle_now(logger as Logger) as Boolean {
         return check(logger, {"T" => -0.5d, "Td" => -1.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 0.2d, "C24" => 0.4d, "Th" => [-0.5d, -0.5d, -0.5d, -0.5d, -0.5d, -0.5d, -0.5d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1010.0d, "ps3" => 1010.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "wc" => [56.0d, 56.0d, 56.0d, 56.0d, 56.0d, 56.0d, 56.0d]},
-            "FREEZING DRIZZLE", [1, 1, 1, 1, 1, 1], 0, 1010.0d, 0.0d);
+            "FREEZING DRIZZLE", 0.2406d, 0, 1010.0d, 0.0d);
     }
 
     (:test)
     function rain_turning_to_freezing_rain(logger as Logger) as Boolean {
         return check(logger, {"T" => 1.0d, "Td" => 0.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 2.0d, "C24" => 0.4d, "Th" => [1.0d, 1.0d, 1.0d, 1.0d, 1.0d, 1.0d, 1.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1005.0d, "ps3" => 1005.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "wc" => [61.0d, 61.0d, 66.0d, 66.0d, 66.0d, 66.0d, 66.0d]},
-            "FREEZING RAIN IN 2HRS", [1, 1, 1, 1, 1, 1], 0, 1005.0d, 0.0d);
+            "FREEZING RAIN IN 2HRS", 0.2859d, 0, 1005.0d, 0.0d);
     }
 
     (:test)
     function sleet_now(logger as Logger) as Boolean {
         return check(logger, {"T" => 2.2d, "Td" => 0.5d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 3.0d, "C24" => 0.4d, "Th" => [2.2d, 2.2d, 2.2d, 2.2d, 2.2d, 2.2d, 2.2d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1002.0d, "ps3" => 1002.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "MODERATE SLEET", [1, 1, 1, 1, 1, 1], 0, 1002.0d, 0.0d);
+            "MODERATE SLEET", 0.3089d, 0, 1002.0d, 0.0d);
     }
 
     (:test)
     function hail_now(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 6.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => 5.0d, "ltV" => 0.0d, "wc" => [96.0d, 95.0d, 95.0d, 3.0d, 3.0d, 3.0d, 3.0d]},
-            "HAIL|MODERATE RAIN IN 1HR", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "HAIL|MODERATE RAIN IN 1HR", 0.1697d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function hail_forecast(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.8d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => 45.0d, "ltV" => 18.0d, "wc" => [3.0d, 3.0d, 95.0d, 99.0d, 95.0d, 3.0d, 3.0d]},
-            "HAIL IN 3HRS", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "HAIL IN 3HRS", 0.1322d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function windy_steady(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 12.0d, "theta" => 270.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "WINDY", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "WINDY", 0.0595d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function windy_by_gust(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 6.0d, "theta" => 270.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "gust" => 16.0d},
-            "WINDY", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "WINDY", 0.1256d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function not_windy(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 9.0d, "theta" => 270.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1015.0d, "ps3" => 1015.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "gust" => 14.0d},
-            "PARTLY CLOUDY", [1, 1, 1, 1, 1, 1], 0, 1015.0d, 0.0d);
+            "PARTLY CLOUDY", 0.087d, 0, 1015.0d, 0.0d);
     }
 
     (:test)
     function freezing_in_3hrs(logger as Logger) as Boolean {
         return check(logger, {"T" => 2.0d, "Td" => -3.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.2d, "r" => 0.0d, "C24" => 0.2d, "Th" => [5.0d, 4.0d, 3.0d, 2.0d, 1.0d, 0.0d, -1.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1028.0d, "ps3" => 1028.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "FREEZING IN 3HRS", [0, 0, 0, 0, 0, 0], 0, 1028.0d, 0.0d);
+            "FREEZING IN 3HRS", 0.0255d, 0, 1028.0d, 0.0d);
     }
 
     (:test)
     function already_below_freezing(logger as Logger) as Boolean {
         return check(logger, {"T" => -2.0d, "Td" => -6.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.2d, "r" => 0.0d, "C24" => 0.2d, "Th" => [5.0d, 4.0d, 3.0d, 2.0d, 1.0d, 0.0d, -1.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1028.0d, "ps3" => 1028.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLEAR AND SUNNY", [0, 0, 0, 0, 0, 0], 0, 1028.0d, 0.0d);
+            "CLEAR AND SUNNY", 0.0227d, 0, 1028.0d, 0.0d);
     }
 
     (:test)
     function snow_depth_imperial(logger as Logger) as Boolean {
         return check(logger, {"T" => -5.0d, "Td" => -6.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 3.0d, "C24" => 0.4d, "Th" => [-5.0d, -5.0d, -5.5d, -5.5d, -6.0d, -6.0d, -6.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1000.0d, "ps3" => 1001.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "imp" => true},
-            "HEAVY SNOW +3IN", [4, 4, 4, 4, 4, 4], 0, 1000.0d, -0.333d);
+            "HEAVY SNOW +3IN", 0.2817d, 0, 1000.0d, -0.333d);
     }
 
     (:test)
     function snow_depth_metric(logger as Logger) as Boolean {
         return check(logger, {"T" => -5.0d, "Td" => -6.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 3.0d, "C24" => 0.4d, "Th" => [-5.0d, -5.0d, -5.5d, -5.5d, -6.0d, -6.0d, -6.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1000.0d, "ps3" => 1001.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "imp" => false},
-            "HEAVY SNOW +7CM", [4, 4, 4, 4, 4, 4], 0, 1000.0d, -0.333d);
+            "HEAVY SNOW +7CM", 0.2817d, 0, 1000.0d, -0.333d);
     }
 
     (:test)
     function light_snow_no_depth(logger as Logger) as Boolean {
         return check(logger, {"T" => -3.0d, "Td" => -4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 0.4d, "C24" => 0.4d, "Th" => [-3.0d, -3.0d, -3.0d, -3.0d, -3.0d, -3.0d, -3.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1005.0d, "ps3" => 1005.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "imp" => true},
-            "LIGHT SNOW", [1, 1, 1, 1, 1, 1], 0, 1005.0d, 0.0d);
+            "LIGHT SNOW", 0.2594d, 0, 1005.0d, 0.0d);
     }
 
     (:test)
     function multi_snow_freeze_wind(logger as Logger) as Boolean {
         return check(logger, {"T" => 1.5d, "Td" => -1.0d, "V" => 11.0d, "theta" => 135.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [4.0d, 3.0d, 2.0d, 1.0d, 0.0d, -1.0d, -2.0d], "b" => 0.15d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1000.0d, "ps3" => 1003.6d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "HEAVY SNOW IN 3HRS|FREEZING IN 4HRS|WIND INCREASING", [4, 4, 4, 4, 4, 4], 3, 1000.0d, -1.2d);
+            "HEAVY SNOW IN 3HRS|FREEZING IN 4HRS|WIND INCREASING", 0.2514d, 3, 1000.0d, -1.2d);
     }
 
     (:test)
     function multi_storm_and_rain(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 3.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1002.0d, "ps3" => 1002.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => 45.0d, "ltV" => 18.0d},
-            "THUNDERSTORM IN 3HRS|MODERATE RAIN", [1, 1, 1, 1, 1, 1], 0, 1002.0d, 0.0d);
+            "THUNDERSTORM IN 3HRS|MODERATE RAIN", 0.2733d, 0, 1002.0d, 0.0d);
     }
 
     (:test)
     function multi_capped_at_three(logger as Logger) as Boolean {
         return check(logger, {"T" => 1.5d, "Td" => -1.0d, "V" => 11.0d, "theta" => 135.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.4d, "Th" => [4.0d, 3.0d, 2.0d, 1.0d, 0.0d, -1.0d, -2.0d], "b" => 0.15d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1000.0d, "ps3" => 1003.6d, "z" => 0.0d, "z3" => 0.0d, "ltD" => 45.0d, "ltV" => 18.0d},
-            "THUNDERSTORM IN 3HRS|HEAVY SNOW IN 3HRS|FREEZING IN 4HRS", [4, 4, 4, 4, 4, 4], 3, 1000.0d, -1.2d);
+            "THUNDERSTORM IN 3HRS|HEAVY SNOW IN 3HRS|FREEZING IN 4HRS", 0.2514d, 3, 1000.0d, -1.2d);
+    }
+
+    (:test)
+    function high_chance_starts_sooner(logger as Logger) as Boolean {
+        return check(logger, {"T" => 10.0d, "Td" => 9.8d, "V" => 3.0d, "theta" => 270.0d, "C" => 1.0d, "r" => 0.0d, "C24" => 1.0d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.4d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 990.0d, "ps3" => 992.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "gust" => 10.0d},
+            "HEAVY RAIN IN 2HRS", 0.8206d, 2, 990.0d, -0.667d);
+    }
+
+    (:test)
+    function moderate_chance_by_humidity(logger as Logger) as Boolean {
+        return check(logger, {"T" => 10.0d, "Td" => 9.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.95d, "r" => 0.0d, "C24" => 0.6d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.2d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1008.0d, "ps3" => 1008.6d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
+            "LIGHT RAIN IN 3HRS", 0.397d, 3, 1008.0d, -0.2d);
+    }
+
+    (:test)
+    function night_lowers_chance(logger as Logger) as Boolean {
+        return check(logger, {"T" => 10.0d, "Td" => 9.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.95d, "r" => 0.0d, "C24" => 0.6d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.2d, "dark" => true, "south" => false, "month" => 12.0d, "ps" => 1008.0d, "ps3" => 1008.6d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
+            "LIGHT RAIN IN 3HRS", 0.264d, 3, 1008.0d, -0.2d);
     }
 
     (:test)
     function multi_freeze_and_clouds(logger as Logger) as Boolean {
         return check(logger, {"T" => 2.0d, "Td" => -3.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.45d, "r" => 0.0d, "C24" => 0.4d, "Th" => [5.0d, 4.0d, 3.0d, 2.0d, 1.0d, 0.0d, -1.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1031.8d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "FREEZING IN 3HRS|CLOUDS IN 3HRS", [0, 0, 0, 0, 0, 0], 0, 1030.0d, -0.6d);
+            "FREEZING IN 3HRS|CLOUDS IN 3HRS", 0.0193d, 0, 1030.0d, -0.6d);
     }
 }

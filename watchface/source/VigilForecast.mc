@@ -6,10 +6,25 @@ import Toybox.Math;
 // Units: degC, hPa, m/s, km, hours; cloud 0..1; precipitation rate mm/h.
 module VigilForecast {
 
-    const P_MIN = 950.0d;
-    const P_MAX = 1050.0d;
     const B_REF = 0.09d;
-    const ONSET_THRESHOLD = 0.30d;
+
+    // Chance of precipitation in the next 6 hours: one logistic formula, trained on dry
+    // hours at 30 places worldwide and checked on 12 other places. It has no location,
+    // wind-direction or calendar terms.
+    const POP_INTERCEPT = -2.3492d;
+    const POP_P_SL = -0.0469d;      // sea-level pressure - 1013.25 hPa
+    const POP_DP3 = 0.0549d;        // pressure change over 3 h, hPa
+    const POP_T = 0.0334d;          // temperature, degC
+    const POP_SPREAD = -0.1008d;    // temperature - dew point
+    const POP_DT24 = 0.0210d;       // temperature - temperature 24 h ago
+    const POP_CLOUD = 1.4676d;      // cloud cover 0..1
+    const POP_CLOUD24 = 0.2173d;    // cloud cover 24 h ago
+    const POP_WIND = -0.0884d;      // wind, m/s
+    const POP_GUST = 0.0723d;       // gust, m/s
+    const POP_DAY = 0.6075d;        // 1 in daylight
+    const POP_LOGIT_B = 0.4320d;    // logit of the local wet share
+    const ONSET_THRESHOLD = 0.24d;  // predict precipitation at or above this chance
+    const ONSET_SOON = 0.65d;       // at or above this chance it usually starts within ~2 h
 
     function num(inp as Dictionary, key as String, fallback as Double) as Double {
         var v = inp[key];
@@ -70,59 +85,14 @@ module VigilForecast {
         return ps * Math.pow(base, -5.257d).toDouble();
     }
 
-    function windTerm(theta as Double, v as Double, south as Boolean) as Double {
-        if (theta < 0.0d || v < 0.5d) {
-            return 0.0d;
-        }
-        var w = [5.2d, 3.2d, -1.1d, -5.2d, -11.5d, -7.3d, -3.2d, 0.9d];
-        var th = theta;
-        if (south) {
-            th += 180.0d;
-        }
-        var turns = Math.floor(th / 360.0d).toNumber();
-        th = th - 360.0d * turns + 22.5d;
-        if (th >= 360.0d) {
-            th -= 360.0d;
-        }
-        var idx = Math.floor(th / 45.0d).toNumber();
-        if (idx < 0) {
-            idx = 0;
-        }
-        if (idx > 7) {
-            idx = 7;
-        }
-        return w[idx] as Double;
-    }
-
-    function outlookLevel(p as Double, r as Double, cloud as Double, w as Double, summer as Boolean) as Number {
-        var s = 0.0d;
-        if (summer) {
-            if (r >= 0.1d) {
-                s = 3.2d;
-            } else if (r <= -0.1d) {
-                s = -3.2d;
-            }
-        }
-        var pz = 950.0d + 100.0d * (p - P_MIN) / (P_MAX - P_MIN) + w + s;
-        var z = 0;
-        var lvl = 0;
-        if (r >= 0.1d) {
-            z = rnd(0.1740d * (1031.40d - pz));
-            lvl = (z <= 4) ? 0 : (z <= 7) ? 1 : (z <= 10) ? 2 : (z <= 12) ? 3 : 4;
-        } else if (r <= -0.1d) {
-            z = rnd(0.1553d * (1029.95d - pz));
-            lvl = (z <= 1) ? 0 : (z <= 3) ? 1 : (z == 4) ? 2 : (z == 5) ? 3 : 4;
-        } else {
-            z = rnd(0.2314d * (1030.81d - pz));
-            lvl = (z <= 3) ? 0 : (z <= 7) ? 1 : (z <= 10) ? 2 : (z <= 12) ? 3 : 4;
-        }
-        if (cloud > 0.85d && r <= -0.1d && lvl < 4) {
-            lvl += 1;
-        }
-        if (cloud < 0.25d && lvl > 0) {
-            lvl -= 1;
-        }
-        return lvl;
+    function precipChance(p as Double, dp3 as Double, t as Double, td as Double, t24 as Double,
+                          cloud as Double, cloud24 as Double, wind as Double, gust as Double,
+                          dark as Boolean, b as Double) as Double {
+        var x = POP_INTERCEPT + POP_P_SL * (p - 1013.25d) + POP_DP3 * dp3 + POP_T * t
+            + POP_SPREAD * (t - td) + POP_DT24 * (t - t24) + POP_CLOUD * cloud
+            + POP_CLOUD24 * cloud24 + POP_WIND * wind + POP_GUST * gust
+            + (dark ? 0.0d : POP_DAY) + POP_LOGIT_B * logit(b);
+        return sigmoid(x);
     }
 
     // Type from wet-bulb temperature, refined by the API's WMO weather code when the
@@ -175,21 +145,17 @@ module VigilForecast {
     // inp keys: T Td V theta(-1 = calm) C r C24 Th(7 values) b dark south month
     //           ps ps3 z z3 ltD(-1 = none) ltV
     //           optional: wc (WMO codes now..+6h) gust (m/s) imp (imperial units)
-    // Returns { "text", "L" (6 levels), "onset" (0 = none), "p", "R" }
+    // Returns { "text", "lines", "p6" (6 h chance), "onset" (0 = none), "p", "R" }
     function compute(inp as Dictionary) as Dictionary {
         var t = num(inp, "T", 0.0d);
         var td = num(inp, "Td", t);
         var v = num(inp, "V", 0.0d);
-        var theta = num(inp, "theta", -1.0d);
         var c = num(inp, "C", 0.5d);
         var rNow = num(inp, "r", 0.0d);
         var c24 = num(inp, "C24", c);
         var thRaw = inp["Th"] as Array;
         var b = clampD(num(inp, "b", B_REF), 0.01d, 0.9d);
         var dark = flag(inp, "dark");
-        var south = flag(inp, "south");
-        var month = num(inp, "month", 1.0d).toNumber();
-        var summer = south ? (month >= 10 || month <= 3) : (month >= 4 && month <= 9);
 
         var th = new [7];
         for (var i = 0; i < 7; i++) {
@@ -253,37 +219,20 @@ module VigilForecast {
             }
         }
 
-        // 1-3, 6. Hourly pressure, sky, outlook level, chance
-        var w = windTerm(theta, v, south);
-        var cH = new [7];
-        var lvl = new [7];
-        var pop = new [7];
-        var cum = new [7];
-        cH[0] = clampD(c, 0.0d, 1.0d);
-        lvl[0] = 0;
-        pop[0] = 0.0d;
-        cum[0] = 0.0d;
-        var dry = 1.0d;
-        var qv = [0.05d, 0.12d, 0.19d, 0.29d, 0.49d];
-        for (var h = 1; h < 7; h++) {
-            var decay = expD(-h / 5.0d);
-            var ph = p + 5.0d * rate * (1.0d - decay);
-            var rh = rate * decay;
-            cH[h] = clampD(c - 0.1d * rate * h, 0.0d, 1.0d);
-            lvl[h] = outlookLevel(ph, rh, cH[h] as Double, w, summer);
-            pop[h] = sigmoid(logit(qv[lvl[h] as Number] as Double) + logit(b) - logit(B_REF));
-            dry = dry * Math.pow(1.0d - (pop[h] as Double), 1.0d / 6.0d).toDouble();
-            cum[h] = 1.0d - dry;
+        // 2-3. Chance of precipitation in the next 6 h, and when it is likely to start.
+        // The chance says little about timing: in testing, onsets clustered 2-3 h out.
+        var p6 = precipChance(p, p - p3, t, (td < t) ? td : t, th[0] as Double,
+            clampD(c, 0.0d, 1.0d), clampD(c24, 0.0d, 1.0d), v, gust, dark, b);
+        var onset = 0;
+        if (rNow <= 0.0d && p6 >= ONSET_THRESHOLD) {
+            onset = (p6 >= ONSET_SOON) ? 2 : 3;
         }
 
-        var onset = 0;
-        if (rNow <= 0.0d) {
-            for (var h = 1; h < 7; h++) {
-                if ((cum[h] as Double) >= ONSET_THRESHOLD) {
-                    onset = h;
-                    break;
-                }
-            }
+        // 6. Sky
+        var cH = new [7];
+        cH[0] = clampD(c, 0.0d, 1.0d);
+        for (var h = 1; h < 7; h++) {
+            cH[h] = clampD(c - 0.1d * rate * h, 0.0d, 1.0d);
         }
 
         var calmDark = dark && v < 2.0d;
@@ -358,14 +307,6 @@ module VigilForecast {
                 }
             }
             if (text == null) {
-                for (var h = 3; h < 7; h++) {
-                    if ((lvl[h] as Number) <= 1 && rate >= 0.1d) {
-                        text = (typ[0] as String) + " ENDING " + hrs(h);
-                        break;
-                    }
-                }
-            }
-            if (text == null) {
                 text = withSeverity(sev, typ[0] as String);
                 if ((typ[0] as String).equals("SNOW")) {
                     var depth = imperial ? rnd(snowMm / 25.4d) : rnd(snowMm / 10.0d);
@@ -375,11 +316,10 @@ module VigilForecast {
                 }
             }
         } else if (onset > 0) {
-            var pp = pop[onset] as Double;
             var sev2 = "LIGHT";
-            if (rate <= -1.0d || pp >= 0.70d) {
+            if (rate <= -1.0d || p6 >= 0.70d) {
                 sev2 = "HEAVY";
-            } else if (rate <= -0.5d || pp >= 0.50d) {
+            } else if (rate <= -0.5d || p6 >= 0.50d) {
                 sev2 = "MODERATE";
             }
             text = withSeverity(sev2, typ[onset] as String) + " " + hrs(onset);
@@ -439,7 +379,7 @@ module VigilForecast {
         return {
             "text" => lines[0],
             "lines" => lines,
-            "L" => [lvl[1], lvl[2], lvl[3], lvl[4], lvl[5], lvl[6]],
+            "p6" => p6,
             "onset" => onset,
             "p" => p,
             "R" => rate
