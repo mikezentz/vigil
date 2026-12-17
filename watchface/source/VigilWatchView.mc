@@ -30,6 +30,10 @@ class VigilWatchView extends WatchUi.WatchFace {
     private var _sunEventAt as Number = 0;
     private var _sunLabel as String = "";
     private var _sunMoment as Time.Moment? = null;
+    private var _baroSpanSec as Number = 0;
+    private var _fcAt as Number = 0;
+    private var _fcTs as Number = -1;
+    private var _fcLines as Array? = null;
 
     function initialize() {
         WatchFace.initialize();
@@ -261,19 +265,45 @@ class VigilWatchView extends WatchUi.WatchFace {
         } else if (bleCount > 0) {
             tickerCands = ["SUSPECTED TRACKER NEARBY", "TRACKER NEARBY"];
             tickerColor = 0xEF4444;
-        } else if (score >= 45 && topHazard.length() > 0) {
-            tickerCands = [topHazard];
-            tickerColor = threatColor;
-        } else if (sunLbl.length() > 0 && sunAt.length() > 0) {
-            tickerCands = [
-                sunLbl + " " + sunAt + " (" + sunIn + ")",
-                sunLbl + " " + sunAt + " " + sunIn,
-                sunLbl + " " + sunAt + " " + stripSpaces(sunIn),
-                sunLbl + " " + sunAt
-            ];
-            tickerColor = 0x38BDF8;
-        } else if (topHazard.length() > 0) {
-            tickerCands = [topHazard];
+        } else {
+            // Rotating slots: [alert, outlook] while an alert is active, else [outlook, sun]
+            var slotCands = [];
+            var slotColors = [];
+            var alertActive = score >= 45 && topHazard.length() > 0;
+            if (alertActive) {
+                slotCands.add([topHazard]);
+                slotColors.add(threatColor);
+            }
+            var outlook = forecastLines(vigil);
+            if (outlook != null) {
+                var ols = outlook as Array;
+                for (var oi = 0; oi < ols.size(); oi++) {
+                    var ol = ols[oi] as String;
+                    var full = ol.substring(0, 1) + ol.toLower().substring(1, ol.length());
+                    var short1 = replaceFirst(full, "Moderate", "Mod");
+                    short1 = replaceFirst(short1, "Thunderstorm", "T-storm");
+                    short1 = replaceFirst(short1, "Freezing drizzle", "Frz drizzle");
+                    slotCands.add([full, short1, replaceFirst(short1, " in ", " ")]);
+                    slotColors.add(0xF8FAFC);
+                }
+            }
+            if (!alertActive && sunLbl.length() > 0 && sunAt.length() > 0) {
+                slotCands.add([
+                    sunLbl + " " + sunAt + " (" + sunIn + ")",
+                    sunLbl + " " + sunAt + " " + sunIn,
+                    sunLbl + " " + sunAt + " " + stripSpaces(sunIn),
+                    sunLbl + " " + sunAt
+                ]);
+                slotColors.add(0x38BDF8);
+            }
+            if (slotCands.size() > 0) {
+                var rot = _isSleeping ? clockTime.min : (clockTime.min * 60 + clockTime.sec) / 5;
+                var slot = rot % slotCands.size();
+                tickerCands = slotCands[slot] as Array;
+                tickerColor = slotColors[slot] as Number;
+            } else if (topHazard.length() > 0) {
+                tickerCands = [topHazard];
+            }
         }
         drawRow(dc, (h * 0.736).toNumber(), Graphics.FONT_XTINY, tickerColor, tickerCands);
 
@@ -526,7 +556,7 @@ class VigilWatchView extends WatchUi.WatchFace {
     }
 
     private function isSyncStale(vigil as Dictionary?) as Boolean {
-        var rxTs = Storage.getValue("vigil_rx_ts");
+        var rxTs = rxTimestamp();
         if (!(rxTs instanceof Number)) {
             return true;
         }
@@ -553,7 +583,7 @@ class VigilWatchView extends WatchUi.WatchFace {
     }
 
     private function staleSyncCandidates(phoneConnected as Boolean, vigil as Dictionary?) as Array {
-        var rxTs = Storage.getValue("vigil_rx_ts");
+        var rxTs = rxTimestamp();
         if (rxTs instanceof Number) {
             var now = Time.now().value();
             var rxAge = now - (rxTs as Number);
@@ -697,7 +727,139 @@ class VigilWatchView extends WatchUi.WatchFace {
             return null;
         }
         _baroTrendHpa = ((newestPa as Float) - (oldestPa as Float)) / 100.0;
+        _baroSpanSec = spanSec;
         return _baroTrendHpa;
+    }
+
+    private function readElevation3hAgo(fallback as Number) as Number {
+        if (!(Toybox.SensorHistory has :getElevationHistory)) {
+            return fallback;
+        }
+        var iter = SensorHistory.getElevationHistory({
+            :period => new Time.Duration(3 * 3600),
+            :order => SensorHistory.ORDER_OLDEST_FIRST
+        });
+        var sample = iter.next();
+        while (sample != null) {
+            var d = sample.data;
+            if (d instanceof Float) {
+                return (d as Float).toNumber();
+            }
+            if (d instanceof Number) {
+                return d as Number;
+            }
+            sample = iter.next();
+        }
+        return fallback;
+    }
+
+    // 6-hour outlook line: phone supplies air temperature, wind, cloud and history;
+    // the watch supplies station pressure, its 3-hour change and elevation.
+    private function forecastLines(vigil as Dictionary?) as Array? {
+        if (vigil == null) {
+            return null;
+        }
+        var now = Time.now().value();
+        var ts = getInt(vigil, "ts", 0);
+        if (_fcAt > 0 && now - _fcAt <= 300 && ts == _fcTs) {
+            return _fcLines;
+        }
+        _fcAt = now;
+        _fcTs = ts;
+        _fcLines = null;
+        var fx = (vigil as Dictionary)["fx"];
+        if (!(fx instanceof Array) || (fx as Array).size() < 17) {
+            return null;
+        }
+        var a = fx as Array;
+        var ps = null;
+        var ps3 = null;
+        var z = null;
+        var z3 = null;
+        var dark = getNum(a[15], 1.0) == 0.0;
+        if (_sunMoment != null) {
+            dark = _sunLabel.equals("SUNRISE");
+        }
+        var dbg = VigilDebug.fixture();
+        var sens = (dbg != null) ? (dbg as Dictionary)["sensors"] : null;
+        if (sens instanceof Dictionary) {
+            var sd = sens as Dictionary;
+            ps = sd["ps"];
+            ps3 = sd["ps3"];
+            z = sd["z"];
+            z3 = sd["z3"];
+            if (sd.hasKey("dark")) {
+                dark = getNum(sd["dark"], 0.0) != 0.0;
+            }
+        } else {
+            var hpa = readWatchBarometerHpa();
+            var el = readElevationMeters();
+            if (hpa == null || el == null) {
+                return null;
+            }
+            ps = hpa;
+            z = el;
+            ps3 = hpa;
+            var trend = readBaroTrendHpa();
+            if (trend != null && _baroSpanSec >= 1800) {
+                ps3 = (hpa as Float) - (trend as Float) * 10800.0 / _baroSpanSec;
+            }
+            z3 = readElevation3hAgo(el as Number);
+        }
+        var ltD = getNum((vigil as Dictionary)["ltK"], -1.0);
+        if (ts > 0 && now - ts > 1800) {
+            ltD = -1.0;
+        }
+        var inp = {
+            "T" => a[0], "Td" => a[1], "V" => a[2], "theta" => a[3], "C" => a[4],
+            "r" => a[5], "C24" => a[6], "Th" => a.slice(7, 14), "b" => a[14],
+            "dark" => dark, "south" => getNum(a[16], 0.0) != 0.0,
+            "month" => Gregorian.info(Time.now(), Time.FORMAT_SHORT).month,
+            "ps" => ps, "ps3" => ps3, "z" => z, "z3" => z3,
+            "ltD" => ltD, "ltV" => getNum((vigil as Dictionary)["ltV"], 0.0),
+            "gust" => (a.size() > 17) ? a[17] : a[2],
+            "imp" => getInt(vigil, "imp", 0) != 0
+        };
+        // Hourly weather codes start at the phone's fetch hour; skip the hours since then.
+        var wcv = (vigil as Dictionary)["wc"];
+        if (wcv instanceof Array) {
+            var skip = (ts > 0 && now > ts) ? (now - ts) / 3600 : 0;
+            if (skip < (wcv as Array).size()) {
+                inp["wc"] = (wcv as Array).slice(skip, null);
+            }
+        }
+        try {
+            var res = VigilForecast.compute(inp);
+            _fcLines = res["lines"] as Array;
+        } catch (ex) {
+            _fcLines = null;
+        }
+        return _fcLines;
+    }
+
+    private function getNum(v, fallback as Float) as Float {
+        if (v instanceof Float) {
+            return v as Float;
+        }
+        if (v instanceof Double) {
+            return (v as Double).toFloat();
+        }
+        if (v instanceof Number) {
+            return (v as Number).toFloat();
+        }
+        if (v instanceof Lang.Long) {
+            return (v as Lang.Long).toFloat();
+        }
+        return fallback;
+    }
+
+    private function replaceFirst(s as String, from as String, to as String) as String {
+        var idx = s.find(from);
+        if (idx == null) {
+            return s;
+        }
+        var i = idx as Number;
+        return s.substring(0, i) + to + s.substring(i + from.length(), s.length());
     }
 
     private function readHeartRate() as Number? {
@@ -915,7 +1077,18 @@ class VigilWatchView extends WatchUi.WatchFace {
         }
     }
 
+    private function rxTimestamp() {
+        if (VigilDebug.fixture() != null) {
+            return Time.now().value();
+        }
+        return Storage.getValue("vigil_rx_ts");
+    }
+
     private function loadVigilData() as Dictionary? {
+        var dbg = VigilDebug.fixture();
+        if (dbg != null) {
+            return (dbg as Dictionary)["vigil"] as Dictionary;
+        }
         var raw = Storage.getValue("vigil_data");
         if (raw instanceof Dictionary) {
             return raw as Dictionary;

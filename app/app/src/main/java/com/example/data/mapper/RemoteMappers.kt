@@ -109,6 +109,9 @@ object RemoteMappers {
             windGustsKmh = cur.windGusts10m ?: (cur.windSpeed10m ?: 0.0),
             windDirectionDeg = cur.windDirection10m ?: 0,
             precipitationMm = cur.precipitation ?: 0.0,
+            precipitationRateMmH = cur.precipitation?.let { mm ->
+                mm * 3600.0 / (cur.interval?.takeIf { it > 0 } ?: 900)
+            },
             cloudCoverPercent = cur.cloudCover ?: 0,
             pressureHpa = cur.pressureMsl ?: cur.surfacePressure ?: 1013.25,
             visibilityMeters = currentVisibility,

@@ -15,6 +15,7 @@ data class OpenMeteoForecastResponse(
 @JsonClass(generateAdapter = true)
 data class CurrentWeatherDto(
     @Json(name = "time") val time: String? = null,
+    @Json(name = "interval") val interval: Int? = null,
     @Json(name = "temperature_2m") val temperature2m: Double? = null,
     @Json(name = "relative_humidity_2m") val relativeHumidity2m: Int? = null,
     @Json(name = "apparent_temperature") val apparentTemperature: Double? = null,
@@ -38,7 +39,9 @@ data class HourlyWeatherDto(
     @Json(name = "weather_code") val weatherCode: List<Int?>? = null,
     @Json(name = "wind_speed_10m") val windSpeed10m: List<Double?>? = null,
     @Json(name = "visibility") val visibility: List<Double?>? = null,
-    @Json(name = "uv_index") val uvIndex: List<Double?>? = null
+    @Json(name = "uv_index") val uvIndex: List<Double?>? = null,
+    @Json(name = "cloud_cover") val cloudCover: List<Int?>? = null,
+    @Json(name = "precipitation") val precipitation: List<Double?>? = null
 )
 
 @JsonClass(generateAdapter = true)

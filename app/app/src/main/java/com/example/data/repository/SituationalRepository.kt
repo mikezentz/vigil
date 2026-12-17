@@ -15,6 +15,8 @@ import com.example.domain.model.HazardEvent
 import com.example.domain.model.LocalConditions
 import com.example.domain.model.LocationPoint
 import com.example.domain.model.NearbyFacility
+import com.example.domain.model.OutlookHistory
+import com.example.domain.util.OutlookInputs
 import com.example.domain.model.SituationalSnapshot
 import com.example.domain.model.ThreatSeverity
 import com.example.domain.util.PrivacyRequestSanitizer
@@ -40,6 +42,40 @@ class SituationalRepository(
     // Nearest-NWS-station list per masked ~2 km point cell; the /points lookup rarely changes.
     @Volatile
     private var nwsStationCache: Pair<String, List<String>>? = null
+
+    // Local share of wet 6-hour periods per masked ~11 km cell: (cell, fetchedAtMs, share).
+    @Volatile
+    private var wetShareCache: Triple<String, Long, Double>? = null
+
+    /**
+     * Inputs the watch needs for its 6-hour outlook: the last 24 h of temperature and
+     * cloud, plus how often it rains here (from the last 92 days, refreshed daily).
+     */
+    private suspend fun fetchOutlookHistory(
+        localLat: Double,
+        localLon: Double,
+        regionalLat: Double,
+        regionalLon: Double,
+        nowMs: Long
+    ): OutlookHistory? {
+        val cell = String.format(Locale.US, "%.1f,%.1f", regionalLat, regionalLon)
+        val cachedShare = wetShareCache?.takeIf { it.first == cell }
+        val wetShare = if (cachedShare != null && nowMs - cachedShare.second < 24 * 3_600_000L) {
+            cachedShare.third
+        } else {
+            runCatching {
+                NetworkModule.forecastApi.getPrecipitationClimatology(regionalLat, regionalLon)
+            }.getOrNull()
+                ?.hourly?.precipitation
+                ?.let { OutlookInputs.wetShare(it) }
+                ?.also { wetShareCache = Triple(cell, nowMs, it) }
+                ?: cachedShare?.third
+        }
+        val history = runCatching {
+            NetworkModule.forecastApi.getOutlookHistory(localLat, localLon)
+        }.getOrNull()
+        return OutlookInputs.historyFrom(history, wetShare)
+    }
 
     suspend fun fetchLiveSnapshot(
         location: LocationPoint,
@@ -153,6 +189,13 @@ class SituationalRepository(
                 conditions = cachedConditions
                 conditionsFromCache = true
             }
+        }
+        if (conditions != null && !conditionsFromCache) {
+            conditions = conditions.copy(
+                outlookHistory = fetchOutlookHistory(
+                    localQueryLat, localQueryLon, regionalQueryLat, regionalQueryLon, now
+                ) ?: cachedConditions?.outlookHistory
+            )
         }
 
         feedStatuses += when {

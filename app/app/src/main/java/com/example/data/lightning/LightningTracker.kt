@@ -15,7 +15,9 @@ class LightningTracker {
         val nearestKm: Double?,
         val nearestBearingDeg: Double?,
         val nearestStrikeEpochMs: Long?,
-        val strikesWithin40Km: Int
+        val strikesWithin40Km: Int,
+        /** Speed the storm is closing at (km/h, positive = approaching); null if unknown. */
+        val closingKmH: Double? = null
     )
 
     private data class TrackedStrike(
@@ -81,6 +83,13 @@ class LightningTracker {
         var nearestBearing = 0.0
         var nearestTime: Long? = null
         var within40 = 0
+        // Closing speed: nearest strike of the last 10 min against the nearest strike
+        // from 10-30 min ago.
+        val recentCutoff = nowMs - 10 * 60_000L
+        var recentDist = Double.MAX_VALUE
+        var recentTime = 0L
+        var olderDist = Double.MAX_VALUE
+        var olderTime = 0L
         for (s in strikes) {
             val d = GeoMath.haversineDistanceKm(uLat, uLon, s.latitude, s.longitude)
             if (d < nearestDist) {
@@ -89,12 +98,28 @@ class LightningTracker {
                 nearestTime = s.timeMs
             }
             if (d <= 40.0) within40++
+            if (s.timeMs >= recentCutoff) {
+                if (d < recentDist) {
+                    recentDist = d
+                    recentTime = s.timeMs
+                }
+            } else if (d < olderDist) {
+                olderDist = d
+                olderTime = s.timeMs
+            }
+        }
+        val gapHours = (recentTime - olderTime) / 3_600_000.0
+        val closing = if (recentTime > 0L && olderTime > 0L && gapHours >= 0.05) {
+            (olderDist - recentDist) / gapHours
+        } else {
+            null
         }
         return LightningSummary(
             nearestKm = if (nearestTime != null) nearestDist else null,
             nearestBearingDeg = if (nearestTime != null) nearestBearing else null,
             nearestStrikeEpochMs = nearestTime,
-            strikesWithin40Km = within40
+            strikesWithin40Km = within40,
+            closingKmH = closing
         )
     }
 

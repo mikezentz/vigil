@@ -219,7 +219,15 @@ data class LocalConditions(
     val kpIndex: Double? = null,
     val hourlyForecast: List<HourlyConditionPoint>,
     val dailyForecast: List<DailyConditionPoint> = emptyList(),
+    val precipitationRateMmH: Double? = null,
+    val outlookHistory: OutlookHistory? = null,
     val fetchedAtEpochMs: Long
+)
+
+data class OutlookHistory(
+    val tempsC24hTo18hAgo: List<Double>,
+    val cloudFraction24hAgo: Double,
+    val wetShare: Double?
 )
 
 data class HazardEvent(

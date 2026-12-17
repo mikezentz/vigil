@@ -3,6 +3,7 @@ package com.example.data.watch
 import com.example.data.lightning.LightningTracker
 import com.example.domain.model.GarminWatchBridgeState
 import com.example.domain.model.SituationalSnapshot
+import com.example.domain.util.OutlookInputs
 import com.example.domain.util.SunEventHelper
 import com.example.domain.util.UnitFormatter
 import com.squareup.moshi.Moshi
@@ -64,6 +65,17 @@ object GarminWatchPayloadBuilder {
         }
         map["ltTs"] = if (strikeFresh) strikeMs / 1000L else 0L
 
+        // Storm approach for the watch's outlook: nearest strike (km, up to 100 km,
+        // <= 30 min old) and closing speed (km/h, positive = approaching).
+        val stormTracked = strikeMs != null && nearestStrikeKm != null &&
+            (nowMs - strikeMs) in (-5 * 60_000L)..(30 * 60_000L)
+        map["ltK"] = if (stormTracked) (nearestStrikeKm * 10.0).roundToInt() / 10.0 else -1.0
+        map["ltV"] = if (stormTracked) {
+            ((lightning?.closingKmH ?: 0.0) * 10.0).roundToInt() / 10.0
+        } else {
+            0.0
+        }
+
         if (snapshot == null) {
             map["sec"] = "NO SECTOR"
             map["score"] = 0
@@ -117,6 +129,10 @@ object GarminWatchPayloadBuilder {
             ?.removePrefix("Sunset in ")
             ?: ""
         map["sunAt"] = nextSun?.localTimeFormatted ?: ""
+        OutlookInputs.payloadArray(cond, snapshot.location.latitude)?.let {
+            map["fx"] = it
+            OutlookInputs.weatherCodes(cond)?.let { codes -> map["wc"] = codes }
+        }
         return mapAdapter.toJson(map)
     }
 }

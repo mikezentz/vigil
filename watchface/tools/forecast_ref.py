@@ -70,8 +70,23 @@ def outlook_level(p, r, cloud, w, summer):
     return lvl
 
 
-def precip_type(tw):
-    return "SNOW" if tw <= 0.5 else "RAIN/SNOW" if tw <= 2.0 else "RAIN"
+def precip_type(tw, code=None):
+    """Type from wet-bulb temperature, refined by the API's WMO weather code when the
+    surface values cannot tell (freezing rain, hail, drizzle)."""
+    base = "SNOW" if tw <= 0.5 else "SLEET" if tw <= 2.0 else "RAIN"
+    if code in (96, 99):
+        return "HAIL"
+    if code in (66, 67):
+        return "FREEZING RAIN"
+    if code in (56, 57):
+        return "FREEZING DRIZZLE"
+    if code in (51, 53, 55) and base == "RAIN":
+        return "DRIZZLE"
+    return base
+
+
+def with_severity(sev, typ):
+    return "%s %s" % (sev, typ) if typ in ("RAIN", "SNOW", "SLEET") else typ
 
 
 def sky_cat(c):
@@ -100,9 +115,17 @@ def compute(i):
     for h in range(1, 7):
         t_h.append(t + 0.7 * k * (th[h] - th[0]))
         td_h.append(min(td, t_h[h]))
+    wc = i.get("wc") or []
+    gust = i.get("gust", v)
+    imperial = i.get("imp", False)
     for h in range(0, 7):
         tw_h.append(t_h[h] - (t_h[h] - td_h[h]) / 3.0)
-        typ.append(precip_type(tw_h[h]))
+        typ.append(precip_type(tw_h[h], wc[h] if h < len(wc) else None))
+    if r_now > 0 and typ[0] == "RAIN" and r_now < 0.5:
+        typ[0] = "DRIZZLE"
+        for h in range(1, 7):
+            if typ[h] == "RAIN":
+                typ[h] = "DRIZZLE"
 
     # 1-3, 6. Hourly pressure, sky, outlook level, chance
     w = wind_term(theta, v, south)
@@ -141,20 +164,40 @@ def compute(i):
         tw = tw_h[1]
         snow_mm = 2.0 * r_now * (8.0 if tw > -2.0 else 12.0 if tw >= -6.0 else 15.0)
 
+    hail_h = None
+    hail_h = None
+    for h in range(1, min(7, len(wc))):
+        if wc[h] in (96, 99):
+            hail_h = h
+            break
+    freeze_h = None
+    if t > 0:
+        for h in range(1, 7):
+            if t_h[h] <= 0:
+                freeze_h = h
+                break
+    windy = v >= 10.0 or gust >= 15.0
+
     # Message: change and impact only
-    text = None
-    if storm == 0:
-        text = "THUNDERSTORM"
+    # Up to three lines, most urgent first; the watch cycles through them.
+    storm_text = None
+    if wc and wc[0] in (96, 99):
+        storm_text = "HAIL"
+    elif storm == 0:
+        storm_text = "THUNDERSTORM"
+    elif hail_h is not None:
+        storm_text = "HAIL " + hrs(hail_h)
     elif storm is not None:
-        text = "THUNDERSTORM " + hrs(storm)
-    elif r_now > 0:
+        storm_text = "THUNDERSTORM " + hrs(storm)
+    text = None
+    if r_now > 0:
         if typ[0] == "SNOW":
             sev = "LIGHT" if r_now < 1.0 else "MODERATE" if r_now < 2.5 else "HEAVY"
         else:
             sev = "LIGHT" if r_now < 2.5 else "MODERATE" if r_now < 7.6 else "HEAVY"
         for h in range(1, 7):
             if typ[h] != typ[0]:
-                text = "%s %s %s" % (sev, typ[h], hrs(h))
+                text = "%s %s" % (with_severity(sev, typ[h]), hrs(h))
                 break
         if text is None:
             for h in range(3, 7):
@@ -162,12 +205,16 @@ def compute(i):
                     text = "%s ENDING %s" % (typ[0], hrs(h))
                     break
         if text is None:
-            text = "%s %s" % (sev, typ[0])
+            text = with_severity(sev, typ[0])
+            if typ[0] == "SNOW":
+                depth = rnd(snow_mm / 25.4) if imperial else rnd(snow_mm / 10.0)
+                if depth >= 1:
+                    text += " +%d%s" % (depth, "IN" if imperial else "CM")
     elif onset is not None:
         pp = pop[onset]
         sev = ("HEAVY" if rate <= -1.0 or pp >= 0.70
                else "MODERATE" if rate <= -0.5 or pp >= 0.50 else "LIGHT")
-        text = "%s %s %s" % (sev, typ[onset], hrs(onset))
+        text = "%s %s" % (with_severity(sev, typ[onset]), hrs(onset))
     elif fog[0]:
         text = "FOG"
     else:
@@ -175,28 +222,39 @@ def compute(i):
             if fog[h]:
                 text = "FOG " + hrs(h)
                 break
-    if text is None and wind_up:
-        text = "WIND INCREASING"
-    if text is None:
+    lines = []
+    if storm_text is not None:
+        lines.append(storm_text)
+    if text is not None and text not in lines:
+        lines.append(text)
+    if freeze_h is not None:
+        lines.append("FREEZING " + hrs(freeze_h))
+    if wind_up:
+        lines.append("WIND INCREASING")
+    elif windy:
+        lines.append("WINDY")
+    if r_now <= 0 and onset is None:
         now_cat = sky_cat(c_h[0])
         for h in range(1, 7):
             cat = sky_cat(c_h[h])
             if cat == 2 and now_cat != 2:
-                text = "CLOUDS " + hrs(h)
+                lines.append("CLOUDS " + hrs(h))
                 break
             if cat == 0 and now_cat != 0:
-                text = "CLEARING " + hrs(h)
+                lines.append("CLEARING " + hrs(h))
                 break
-    if text is None:
+    if not lines:
         if c_h[0] < 0.25:
-            text = "CLEAR" if dark else "CLEAR AND SUNNY"
+            lines.append("CLEAR" if dark else "CLEAR AND SUNNY")
         elif c_h[0] <= 0.6:
-            text = "PARTLY CLOUDY"
+            lines.append("PARTLY CLOUDY")
         else:
-            text = "OVERCAST" if c_h[0] > 0.85 else "CLOUDY"
+            lines.append("OVERCAST" if c_h[0] > 0.85 else "CLOUDY")
+    lines = lines[:3]
+    text = lines[0]
 
     return {
-        "text": text,
+        "text": text, "lines": lines,
         "p": round(p, 2), "R": round(rate, 3),
         "L": lvl[1:], "pop": [round(x, 3) for x in pop[1:]],
         "cum": [round(x, 3) for x in cum[1:]], "onset": onset,
@@ -252,6 +310,42 @@ CASES = [
     case("southern_summer_fall", south=True, month=1, C=0.9, ps=1003.0, ps3=1005.0, theta=0.0),
     case("northern_summer_rise", month=7, C=0.3, ps=1015.0, ps3=1013.5, theta=315.0),
     case("calm_wind", V=0.2, theta=180.0, C=0.9, ps=1004.0, ps3=1005.5),
+    case("drizzle_now_by_rate", r=0.3, C=1.0, ps=1008.0, ps3=1008.0, theta=180.0),
+    case("drizzle_now_by_code", r=1.0, C=1.0, ps=1008.0, ps3=1008.0, theta=180.0,
+         wc=[53, 53, 53, 53, 53, 53, 53]),
+    case("drizzle_forecast_by_code", C=0.9, ps=1004.0, ps3=1005.5, theta=180.0,
+         wc=[3, 3, 3, 51, 51, 51, 51]),
+    case("freezing_rain_now", T=-1.0, Td=-2.0, r=1.5, C=1.0, ps=1005.0, ps3=1005.0,
+         Th=[-1.0] * 7, wc=[66, 66, 66, 66, 66, 66, 66]),
+    case("freezing_rain_forecast", T=-1.0, Td=-2.0, C=0.9, ps=1000.0, ps3=1003.0, theta=135.0,
+         Th=[-1.0] * 7, b=0.15, wc=[3, 3, 3, 66, 66, 66, 66]),
+    case("freezing_drizzle_now", T=-0.5, Td=-1.0, r=0.2, C=1.0, ps=1010.0, ps3=1010.0,
+         Th=[-0.5] * 7, wc=[56, 56, 56, 56, 56, 56, 56]),
+    case("rain_turning_to_freezing_rain", T=1.0, Td=0.0, r=2.0, C=1.0, ps=1005.0, ps3=1005.0,
+         Th=[1.0] * 7, wc=[61, 61, 66, 66, 66, 66, 66]),
+    case("sleet_now", T=2.2, Td=0.5, r=3.0, C=1.0, ps=1002.0, ps3=1002.0, Th=[2.2] * 7),
+    case("hail_now", r=6.0, C=1.0, ltD=5.0, wc=[96, 95, 95, 3, 3, 3, 3]),
+    case("hail_forecast", C=0.8, ltD=45.0, ltV=18.0, wc=[3, 3, 95, 99, 95, 3, 3]),
+    case("windy_steady", V=12.0, C=0.3, ps=1015.0, ps3=1015.0),
+    case("windy_by_gust", V=6.0, gust=16.0, C=0.3, ps=1015.0, ps3=1015.0),
+    case("not_windy", V=9.0, gust=14.0, C=0.3, ps=1015.0, ps3=1015.0),
+    case("freezing_in_3hrs", T=2.0, Td=-3.0, C=0.2, C24=0.2, ps=1028.0, ps3=1028.0,
+         Th=[5.0, 4.0, 3.0, 2.0, 1.0, 0.0, -1.0]),
+    case("already_below_freezing", T=-2.0, Td=-6.0, C=0.2, C24=0.2, ps=1028.0, ps3=1028.0,
+         Th=[5.0, 4.0, 3.0, 2.0, 1.0, 0.0, -1.0]),
+    case("snow_depth_imperial", T=-5.0, Td=-6.0, r=3.0, C=1.0, ps=1000.0, ps3=1001.0,
+         Th=[-5.0, -5.0, -5.5, -5.5, -6.0, -6.0, -6.0], imp=True),
+    case("snow_depth_metric", T=-5.0, Td=-6.0, r=3.0, C=1.0, ps=1000.0, ps3=1001.0,
+         Th=[-5.0, -5.0, -5.5, -5.5, -6.0, -6.0, -6.0], imp=False),
+    case("light_snow_no_depth", T=-3.0, Td=-4.0, r=0.4, C=1.0, ps=1005.0, ps3=1005.0,
+         Th=[-3.0] * 7, imp=True),
+    case("multi_snow_freeze_wind", T=1.5, Td=-1.0, V=11.0, C=0.9, ps=1000.0, ps3=1003.6,
+         theta=135.0, Th=[4.0, 3.0, 2.0, 1.0, 0.0, -1.0, -2.0], b=0.15),
+    case("multi_storm_and_rain", r=3.0, C=1.0, ps=1002.0, ps3=1002.0, ltD=45.0, ltV=18.0),
+    case("multi_capped_at_three", T=1.5, Td=-1.0, V=11.0, C=0.9, ps=1000.0, ps3=1003.6,
+         theta=135.0, Th=[4.0, 3.0, 2.0, 1.0, 0.0, -1.0, -2.0], b=0.15, ltD=45.0, ltV=18.0),
+    case("multi_freeze_and_clouds", T=2.0, Td=-3.0, C=0.45, ps=1030.0, ps3=1031.8, theta=0.0,
+         b=0.03, Th=[5.0, 4.0, 3.0, 2.0, 1.0, 0.0, -1.0]),
 ]
 
 if __name__ == "__main__":

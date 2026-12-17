@@ -12,7 +12,8 @@ A private, zero-cloud Garmin Connect IQ watch face built for all **Garmin fēnix
    - **BLE Counter-Tracking Alert** override whenever Vigil detects a suspected tracker
    - **GPS Coordinates / Active Sector** line — watch's own last GPS fix when it's the newest, else the phone's sector/coords
    - **Temperature**, **Wind / Gusts**, **US AQI** (or watch barometer pressure when AQI is unavailable)
-   - **Urgent Lightning Strike** ticker override (strike within 10 mi in the last 30 min), else **Top Active Alert** (when Moderate+) or **Next Sunrise / Sunset Countdown** computed on-watch
+   - **Urgent Lightning Strike** ticker override (strike within 10 mi in the last 30 min); otherwise the row cycles every 5 seconds through the **Top Active Alert** (when Moderate+), the **6-Hour Weather Outlook** (up to three lines such as `Heavy snow in 3hrs`, `Freezing in 4hrs`, `Wind increasing`) and the **Next Sunrise / Sunset Countdown** computed on-watch
+   - **Weather Outlook** runs on the watch: station pressure, its 3-hour change and elevation come from the watch; air temperature, dew point, wind, cloud, precipitation, 24-hour history and hourly weather codes come from the phone. It keeps using the last phone data until new data arrives
    - **Footer**: watch elevation + 3-hour barometric pressure change; sync status shown after 60 minutes without a successful sync or when the phone's own data is over 60 minutes old
    - **Fenix 8 AMOLED Burn-In Safe AOD** sleep screen (`onEnterSleep`)
    - **Watch-sourced rows**: time/date, battery, heart rate, elevation, baro trend, pressure, coordinates, sunrise/sunset
@@ -28,3 +29,8 @@ A private, zero-cloud Garmin Connect IQ watch face built for all **Garmin fēnix
    - **fēnix 8 Solar 47mm**: `fenix8solar47mm`
    - **fēnix 8 Solar 51mm**: `fenix8solar51mm`
 5. Connect your fēnix 8 via USB and copy the generated `.prg` file from `bin/` into your watch's `GARMIN/APPS/` folder (or test live in the Connect IQ Simulator with `F5`).
+
+## Testing
+- `tools/forecast_ref.py` is the reference implementation of the weather outlook; `tools/forecast_vectors.json` holds its test cases.
+- `python3 tools/gen_vector_tests.py` turns those cases into Connect IQ unit tests. Build them with `monkeyc -f monkey-debug.jungle -t ...` and run with `monkeydo <prg> <device> -t`.
+- `tools/shoot.sh <name> '<fixture json>' [frames]` builds the debug variant with a canned phone payload and sensor values (`resources-debug/fixture/fixture.json`), loads it in the simulator and saves screenshots. Release builds (`monkey.jungle`) contain none of this.

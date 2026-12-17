@@ -42,6 +42,28 @@ interface OpenMeteoForecastApi {
         @Query("timezone") timezone: String = "auto"
     ): OpenMeteoForecastResponse
 
+    /** Last 24 hourly values (index 0 = 24 h ago) for the watch's weather outlook. */
+    @GET("v1/forecast")
+    suspend fun getOutlookHistory(
+        @Query("latitude") latitude: Double,
+        @Query("longitude") longitude: Double,
+        @Query("hourly") hourly: String = "temperature_2m,cloud_cover",
+        @Query("past_hours") pastHours: Int = 24,
+        @Query("forecast_hours") forecastHours: Int = 1,
+        @Query("timezone") timezone: String = "auto"
+    ): OpenMeteoForecastResponse
+
+    /** Hourly precipitation for the last 92 days, used for the local wet-period share. */
+    @GET("v1/forecast")
+    suspend fun getPrecipitationClimatology(
+        @Query("latitude") latitude: Double,
+        @Query("longitude") longitude: Double,
+        @Query("hourly") hourly: String = "precipitation",
+        @Query("past_days") pastDays: Int = 92,
+        @Query("forecast_days") forecastDays: Int = 1,
+        @Query("timezone") timezone: String = "GMT"
+    ): OpenMeteoForecastResponse
+
     @GET("v1/elevation")
     suspend fun getElevationGrid(
         @Query("latitude") latitudesCsv: String,
