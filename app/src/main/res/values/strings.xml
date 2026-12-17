@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Vigil</string>
+    <string name="tagline_subtitle">Multi-domain open-source threat &amp; environment monitor</string>
+    <string name="disclaimer_open_source">Aggregates public open-source feeds (Open-Meteo, USGS, NOAA NWS/SWPC, NASA EONET, CISA KEV, Cloudflare/GitHub Status, GDELT, OpenTopoMap/OSM, Manifold Markets, Hugging Face, arXiv). Independent tool; not affiliated with any government agency.</string>
+</resources>

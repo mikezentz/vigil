@@ -1,0 +1,5 @@
+<properties>
+    <property id="bridgeUrl" type="string">http://127.0.0.1:8765/vigil.json</property>
+    <property id="syncMinutes" type="number">5</property>
+    <property id="showSeconds" type="boolean">true</property>
+</properties>

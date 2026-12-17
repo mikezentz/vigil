@@ -1,0 +1,8 @@
+<strings>
+    <string id="AppName">Vigil Tactical</string>
+    <string id="BridgeUrlTitle">Vigil Phone Bridge URL</string>
+    <string id="BridgeUrlPrompt">Local phone loopback URL (default http://127.0.0.1:8765/vigil.json)</string>
+    <string id="SyncMinutesTitle">Background Sync Interval (min)</string>
+    <string id="SyncMinutesPrompt">5 to 60 minutes (Connect IQ minimum is 5)</string>
+    <string id="ShowSecondsTitle">Show Seconds When Awake</string>
+</strings>

@@ -1,0 +1,11 @@
+<settings>
+    <setting propertyKey="@Properties.bridgeUrl" title="@Strings.BridgeUrlTitle" prompt="@Strings.BridgeUrlPrompt">
+        <settingConfig type="alphaNumeric" required="true" />
+    </setting>
+    <setting propertyKey="@Properties.syncMinutes" title="@Strings.SyncMinutesTitle" prompt="@Strings.SyncMinutesPrompt">
+        <settingConfig type="numeric" min="5" max="60" />
+    </setting>
+    <setting propertyKey="@Properties.showSeconds" title="@Strings.ShowSecondsTitle">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

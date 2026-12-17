@@ -1,0 +1,6 @@
+{
+  "name": "Vigil",
+  "description": "Real-time situational awareness powered by open-source weather, air quality, seismic, and natural hazard feeds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

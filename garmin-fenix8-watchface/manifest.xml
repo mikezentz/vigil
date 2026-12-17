@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <iq:application
+        entry="VigilWatchApp"
+        id="7c4e9b2a1f8d4e3a9c5b2d6f8a1e4c90"
+        launcherIcon="@Drawables.LauncherIcon"
+        minApiLevel="5.0.0"
+        name="@Strings.AppName"
+        type="watchface"
+        version="1.0.0">
+
+        <iq:products>
+            <!-- Garmin fenix 8 AMOLED (43mm, 47mm, 51mm) -->
+            <iq:product id="fenix843mm"/>
+            <iq:product id="fenix847mm"/>
+            <!-- Garmin fenix 8 Solar MIP (47mm, 51mm) -->
+            <iq:product id="fenix8solar47mm"/>
+            <iq:product id="fenix8solar51mm"/>
+        </iq:products>
+
+        <iq:permissions>
+            <iq:uses-permission id="Background"/>
+            <iq:uses-permission id="Communications"/>
+            <iq:uses-permission id="SensorHistory"/>
+        </iq:permissions>
+
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

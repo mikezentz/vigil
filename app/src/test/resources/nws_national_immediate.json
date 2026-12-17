@@ -1,0 +1,243 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ec7d2a763f92e5d37f10b485f78aec3ecb2fa94.012.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ec7d2a763f92e5d37f10b485f78aec3ecb2fa94.012.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.6ec7d2a763f92e5d37f10b485f78aec3ecb2fa94.012.1",
+                "areaDesc": "Unimak Pass",
+                "geocode": {
+                    "SAME": [
+                        "058768"
+                    ],
+                    "UGC": [
+                        "PKZ768"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/PKZ768"
+                ],
+                "references": [],
+                "sent": "2026-12-16T14:33:00-09:00",
+                "effective": "2026-12-16T14:33:00-09:00",
+                "onset": "2026-12-17T05:00:00-09:00",
+                "expires": "2026-12-17T03:30:00-09:00",
+                "ends": "2026-12-17T17:00:00-09:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Storm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Anchorage AK",
+                "headline": "Storm Warning issued December 16 at 2:33PM AKST until December 17 at 5:00PM AKST by NWS Anchorage AK",
+                "description": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height.\n\n.TONIGHT...N wind 45 kt. Seas 23 ft. Snow showers. Freezing spray.\n.THU...N wind 50 kt. Seas 24 ft.\n.THU NIGHT...NW wind 40 kt. Seas 22 ft.\n.FRI AND FRI NIGHT...NW wind 30 kt. Seas 12 ft.\n.SAT...SW wind 25 kt. Seas 12 ft.\n.SUN...S wind 30 kt. Seas 13 ft.\n.MON...SW wind 30 kt. Seas 18 ft.",
+                "instruction": null,
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CWFALU"
+                    ],
+                    "WMOidentifier": [
+                        "FZAK52 PAFC 162333"
+                    ],
+                    "NWSheadline": [
+                        "STORM WARNING THURSDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.NEW.PAFC.SR.W.8287.261217T1400Z-261218T0200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-17T17:00:00-09:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "SRW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ec7d2a763f92e5d37f10b485f78aec3ecb2fa94.005.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ec7d2a763f92e5d37f10b485f78aec3ecb2fa94.005.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.6ec7d2a763f92e5d37f10b485f78aec3ecb2fa94.005.1",
+                "areaDesc": "Castle Cape to Cape Tolstoi from 15 to 100 NM",
+                "geocode": {
+                    "SAME": [
+                        "058753"
+                    ],
+                    "UGC": [
+                        "PKZ753"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/PKZ753"
+                ],
+                "references": [],
+                "sent": "2026-12-16T14:33:00-09:00",
+                "effective": "2026-12-16T14:33:00-09:00",
+                "onset": "2026-12-17T17:00:00-09:00",
+                "expires": "2026-12-17T03:30:00-09:00",
+                "ends": "2026-12-18T05:00:00-09:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Storm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Anchorage AK",
+                "headline": "Storm Warning issued December 16 at 2:33PM AKST until December 18 at 5:00AM AKST by NWS Anchorage AK",
+                "description": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height.\n\n.TONIGHT...N wind 30 kt. Seas 21 ft. Freezing spray.\n.THU...NW wind 45 kt. Seas 20 ft. Freezing spray.\n.THU NIGHT...NW wind 50 kt. Seas 19 ft.\n.FRI...NW wind 45 kt. Seas 18 ft.\n.FRI NIGHT...NW wind 35 kt. Seas 14 ft.\n.SAT...W wind 35 kt. Seas 13 ft.\n.SUN...S wind 30 kt. Seas 17 ft.\n.MON...S wind 30 kt. Seas 30 ft.",
+                "instruction": null,
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CWFALU"
+                    ],
+                    "WMOidentifier": [
+                        "FZAK52 PAFC 162333"
+                    ],
+                    "NWSheadline": [
+                        "STORM WARNING THURSDAY NIGHT"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.NEW.PAFC.SR.W.8280.261218T0200Z-261218T1400Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-18T05:00:00-09:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "SRW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aa75919fa3c4c95996e8333e3681dc2bd4973c20.012.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aa75919fa3c4c95996e8333e3681dc2bd4973c20.012.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.aa75919fa3c4c95996e8333e3681dc2bd4973c20.012.1",
+                "areaDesc": "Unimak Pass",
+                "geocode": {
+                    "SAME": [
+                        "058768"
+                    ],
+                    "UGC": [
+                        "PKZ768"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/PKZ768"
+                ],
+                "references": [],
+                "sent": "2026-12-16T04:05:00-09:00",
+                "effective": "2026-12-16T04:05:00-09:00",
+                "onset": "2026-12-17T05:00:00-09:00",
+                "expires": "2026-12-16T16:30:00-09:00",
+                "ends": "2026-12-17T17:00:00-09:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Storm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Anchorage AK",
+                "headline": "Storm Warning issued December 16 at 4:05AM AKST until December 17 at 5:00PM AKST by NWS Anchorage AK",
+                "description": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height.\n\n.TODAY...NE wind 40 kt. Seas 16 ft. Snow showers. Freezing spray.\n.TONIGHT...N wind 45 kt. Seas 23 ft. Snow showers. Freezing spray.\n.THU...N wind 50 kt. Seas 24 ft.\n.THU NIGHT...NW wind 40 kt. Seas 22 ft.\n.FRI...NW wind 30 kt. Seas 12 ft.\n.SAT...SW wind 25 kt. Seas 12 ft.\n.SUN...S wind 30 kt. Seas 13 ft.",
+                "instruction": null,
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CWFALU"
+                    ],
+                    "WMOidentifier": [
+                        "FZAK52 PAFC 161305"
+                    ],
+                    "NWSheadline": [
+                        "STORM WARNING THURSDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.NEW.PAFC.SR.W.4928.261217T1400Z-261218T0200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-17T17:00:00-09:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "SRW"
+                    ]
+                }
+            }
+        }
+    ],
+    "title": "Current watches, warnings, and advisories",
+    "updated": "2026-12-17T03:23:42+00:00"
+}

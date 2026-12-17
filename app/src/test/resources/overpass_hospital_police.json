@@ -1,0 +1,3387 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-17T03:26:46Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 358917359,
+  "lat": 39.7594523,
+  "lon": -105.0434853,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "2950",
+    "addr:postcode": "80212",
+    "addr:state": "CO",
+    "addr:street": "Tennyson Street",
+    "amenity": "hospital",
+    "emergency": "no",
+    "gnis:feature_id": "181681",
+    "healthcare": "hospital",
+    "healthcare:speciality": "psychiatry",
+    "name": "Tennyson Center for Children at Colorado Christian Home",
+    "phone": "+1-303-433-2541",
+    "website": "https://www.tennysoncenter.org/"
+  }
+},
+{
+  "type": "node",
+  "id": 358918705,
+  "lat": 39.6412850,
+  "lon": -105.0342080,
+  "tags": {
+    "amenity": "hospital",
+    "ele": "1652",
+    "emergency": "no",
+    "gnis:feature_id": "182220",
+    "healthcare": "hospital",
+    "healthcare:speciality": "psychiatry",
+    "name": "Colorado Mental Health Institute-Fort Logan"
+  }
+},
+{
+  "type": "node",
+  "id": 358949545,
+  "lat": 39.7425435,
+  "lon": -104.8416610,
+  "tags": {
+    "addr:housenumber": "12605",
+    "addr:postcode": "80045",
+    "addr:state": "CO",
+    "addr:street": "East 16th Avenue",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "gnis:feature_id": "2108151",
+    "healthcare": "hospital",
+    "name": "University of Colorado Hospital",
+    "operator": "University of Colorado Health",
+    "operator:wikidata": "Q30287856",
+    "phone": "+1-720-848-0000",
+    "website": "https://www.uchealth.org/metrodenver/Pages/default.aspx",
+    "wikidata": "Q7895285"
+  }
+},
+{
+  "type": "node",
+  "id": 358952710,
+  "lat": 39.7462800,
+  "lon": -104.9644468,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1920",
+    "addr:postcode": "80218",
+    "addr:state": "CO",
+    "addr:street": "High Street",
+    "amenity": "hospital",
+    "emergency": "no",
+    "gnis:feature_id": "2369955",
+    "healthcare": "hospital",
+    "name": "Kindred Hospital Denver",
+    "operator": "Kindred Healthcare",
+    "operator:type": "private",
+    "operator:wikidata": "Q921363",
+    "phone": "+1-303-320-5871",
+    "website": "https://www.kindredhospitals.com/locations/colorado/denver"
+  }
+},
+{
+  "type": "node",
+  "id": 366395618,
+  "lat": 40.0178869,
+  "lon": -105.2504524,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1605",
+    "gnis:feature_id": "2060169",
+    "name": "Boulder Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395619,
+  "lat": 40.0858278,
+  "lon": -104.9366776,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1532",
+    "gnis:feature_id": "2060194",
+    "name": "Dacono Town Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395621,
+  "lat": 40.1629650,
+  "lon": -105.1009820,
+  "tags": {
+    "addr:city": "Longmont",
+    "addr:housenumber": "225",
+    "addr:postcode": "80501",
+    "addr:state": "CO",
+    "addr:street": "Kimbark Street",
+    "amenity": "police",
+    "ele": "1513",
+    "gnis:feature_id": "2057436",
+    "name": "Longmont Police Department Headquarters"
+  }
+},
+{
+  "type": "node",
+  "id": 366395629,
+  "lat": 39.9725464,
+  "lon": -105.1635200,
+  "tags": {
+    "addr:city": "Louisville",
+    "addr:housenumber": "992",
+    "addr:postcode": "80027",
+    "addr:state": "CO",
+    "addr:street": "West Via Appia Way",
+    "amenity": "police",
+    "ele": "1682",
+    "gnis:feature_id": "2060476",
+    "name": "Louisville Police Department",
+    "phone": "+1-303-666-8634",
+    "website": "https://www.louisvilleco.gov/local-government/government/departments/police"
+  }
+},
+{
+  "type": "node",
+  "id": 366395630,
+  "lat": 40.0111972,
+  "lon": -104.7166293,
+  "tags": {
+    "addr:city": "Lochbuie",
+    "addr:housenumber": "703",
+    "addr:state": "CO",
+    "addr:street": "County Road 37",
+    "amenity": "police",
+    "ele": "1529",
+    "gnis:feature_id": "2060208",
+    "name": "Lochbuie Police Department",
+    "opening_hours": "24/7",
+    "operator": "City of Lochbuie"
+  }
+},
+{
+  "type": "node",
+  "id": 366395631,
+  "lat": 40.0830389,
+  "lon": -104.8113607,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1497",
+    "gnis:feature_id": "2060206",
+    "name": "Weld County Sheriff Office"
+  }
+},
+{
+  "type": "node",
+  "id": 366395632,
+  "lat": 40.0797056,
+  "lon": -104.8124719,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1498",
+    "gnis:feature_id": "2060205",
+    "name": "Fort Lupton Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395633,
+  "lat": 40.0988478,
+  "lon": -104.9370502,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1519",
+    "gnis:feature_id": "2060196",
+    "name": "Frederick Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395635,
+  "lat": 39.9733136,
+  "lon": -104.7823568,
+  "tags": {
+    "addr:city": "Brighton",
+    "addr:housenumber": "3401",
+    "addr:postcode": "80601",
+    "addr:state": "CO",
+    "addr:street": "Bromley Lane",
+    "amenity": "police",
+    "ele": "1551",
+    "gnis:feature_id": "2369855",
+    "name": "Brighton Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395641,
+  "lat": 39.7992895,
+  "lon": -105.5131823,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "2583",
+    "gnis:feature_id": "2369852",
+    "name": "Central City Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395643,
+  "lat": 39.6508486,
+  "lon": -105.1940103,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1787",
+    "gnis:feature_id": "2369851",
+    "name": "Morrison Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395646,
+  "lat": 39.7745067,
+  "lon": -105.0552000,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1641",
+    "gnis:feature_id": "2369850",
+    "name": "Mountain View Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395729,
+  "lat": 39.7566822,
+  "lon": -105.2242866,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1727",
+    "gnis:feature_id": "2369896",
+    "name": "Golden Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395730,
+  "lat": 39.6064000,
+  "lon": -104.9032899,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1715",
+    "gnis:feature_id": "2369897",
+    "name": "Greenwood Village Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395735,
+  "lat": 39.6181526,
+  "lon": -105.0132318,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1630",
+    "gnis:feature_id": "2369895",
+    "name": "Littleton Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395738,
+  "lat": 39.9096018,
+  "lon": -104.9884025,
+  "tags": {
+    "addr:city": "Northglenn",
+    "addr:housenumber": "11701",
+    "addr:postcode": "80233",
+    "addr:state": "CO",
+    "addr:street": "Community Center Drive",
+    "amenity": "police",
+    "ele": "1649",
+    "gnis:feature_id": "2369900",
+    "name": "Northglenn Police Department",
+    "operator": "City of Northglenn"
+  }
+},
+{
+  "type": "node",
+  "id": 366395747,
+  "lat": 39.6744406,
+  "lon": -104.9805859,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1626",
+    "gnis:feature_id": "2369898",
+    "name": "Denver Police Department Metro / SWAT"
+  }
+},
+{
+  "type": "node",
+  "id": 366395750,
+  "lat": 40.0142300,
+  "lon": -105.2881200,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1639",
+    "gnis:feature_id": "2369899",
+    "name": "Boulder County Sheriff's Office Headquarters"
+  }
+},
+{
+  "type": "node",
+  "id": 366395755,
+  "lat": 39.7372405,
+  "lon": -104.9923574,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1331",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Cherokee Street",
+    "amenity": "police",
+    "check_date": "2026-10-27",
+    "ele": "1595",
+    "gnis:feature_id": "2369905",
+    "name": "Denver Police Department Headquarters",
+    "phone": "+1-720-913-6527",
+    "website": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Police-Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395758,
+  "lat": 39.6257949,
+  "lon": -105.3240087,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "2167",
+    "gnis:feature_id": "2369903",
+    "name": "Jefferson County Sheriff's Office Mountain Precinct"
+  }
+},
+{
+  "type": "node",
+  "id": 366395764,
+  "lat": 39.7494903,
+  "lon": -104.9411454,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1616",
+    "gnis:feature_id": "2369906",
+    "name": "Denver Police Department Gang Bureau"
+  }
+},
+{
+  "type": "node",
+  "id": 366395791,
+  "lat": 39.7377356,
+  "lon": -104.9926494,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1331",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Cherokee Street",
+    "amenity": "police",
+    "ele": "1595",
+    "gnis:feature_id": "2369915",
+    "name": "Denver Sheriff Department Pre - Arraignment Detention Facility"
+  }
+},
+{
+  "type": "node",
+  "id": 366395793,
+  "lat": 39.7268783,
+  "lon": -105.1073980,
+  "tags": {
+    "addr:city": "Lakewood",
+    "addr:housenumber": "700",
+    "addr:postcode": "80215",
+    "addr:state": "CO",
+    "addr:street": "Kipling Street",
+    "amenity": "police",
+    "ele": "1681",
+    "emergency:phone": "911",
+    "gnis:feature_id": "2369924",
+    "name": "Colorado State Patrol Headquarters",
+    "operator": "Colorado State Patrol",
+    "operator:short": "CSP",
+    "operator:wikidata": "Q5148950",
+    "operator:wikipedia": "en:Colorado State Patrol",
+    "phone": "+1-303-239-4500",
+    "website": "https://www.colorado.gov/csp"
+  }
+},
+{
+  "type": "node",
+  "id": 366395794,
+  "lat": 39.5690620,
+  "lon": -105.1221089,
+  "tags": {
+    "addr:city": "Littleton",
+    "addr:housenumber": "11139",
+    "addr:postcode": "80127",
+    "addr:state": "CO",
+    "addr:street": "Bradford Road",
+    "addr:unit": "700",
+    "amenity": "police",
+    "description": "Dog licenses, Report a crime in-person, Traffic Tickets, VIN inspections",
+    "name": "Jefferson County Sheriff's Office South Precinct",
+    "opening_hours": "Mo-Fr 08:00-12:00,13:00-17:00; PH off",
+    "phone": "+1-720-497-7200"
+  }
+},
+{
+  "type": "node",
+  "id": 366395796,
+  "lat": 39.5903196,
+  "lon": -104.7085078,
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "23911",
+    "addr:postcode": "80016",
+    "addr:state": "CO",
+    "addr:street": "East Arapahoe Road",
+    "amenity": "police",
+    "ele": "1823",
+    "gnis:feature_id": "2369921",
+    "name": "Aurora Police Department District 3",
+    "operator": "Aurora Police"
+  }
+},
+{
+  "type": "node",
+  "id": 366395798,
+  "lat": 39.7423237,
+  "lon": -105.4959145,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "2277",
+    "gnis:feature_id": "2369928",
+    "name": "Colorado State Patrol Idaho Springs Post"
+  }
+},
+{
+  "type": "node",
+  "id": 366395799,
+  "lat": 39.8008401,
+  "lon": -105.5109289,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "2571",
+    "gnis:feature_id": "2369927",
+    "name": "Colrado State Patrol Gilpin County Gaming Post"
+  }
+},
+{
+  "type": "node",
+  "id": 366395800,
+  "lat": 39.7076525,
+  "lon": -105.0858342,
+  "tags": {
+    "addr:city": "Lakewood",
+    "addr:housenumber": "480",
+    "addr:postcode": "80226",
+    "addr:state": "CO",
+    "addr:street": "South Allison Parkway",
+    "amenity": "police",
+    "ele": "1686",
+    "gnis:feature_id": "2369926",
+    "name": "Lakewood Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395807,
+  "lat": 39.7418514,
+  "lon": -105.5145060,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "2295",
+    "gnis:feature_id": "2369860",
+    "name": "Idaho Springs Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395809,
+  "lat": 39.8027951,
+  "lon": -105.0877509,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1629",
+    "gnis:feature_id": "2369861",
+    "name": "Arvada Police Department Headquarters"
+  }
+},
+{
+  "type": "node",
+  "id": 366395816,
+  "lat": 39.7531289,
+  "lon": -105.0616543,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1633",
+    "gnis:feature_id": "2369862",
+    "name": "Edgewater Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395821,
+  "lat": 39.7167483,
+  "lon": -105.0256132,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1608",
+    "gnis:feature_id": "2369867",
+    "name": "Denver Police Activities League"
+  }
+},
+{
+  "type": "node",
+  "id": 366395824,
+  "lat": 39.6126518,
+  "lon": -105.0080250,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1649",
+    "gnis:feature_id": "2369868",
+    "name": "Arapahoe County Sheriff's Office Littleton Substation"
+  }
+},
+{
+  "type": "node",
+  "id": 366395833,
+  "lat": 39.7569646,
+  "lon": -105.0805755,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1670",
+    "gnis:feature_id": "2369871",
+    "name": "Wheat Ridge Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395835,
+  "lat": 39.8392310,
+  "lon": -105.4822324,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "2824",
+    "gnis:feature_id": "2369872",
+    "name": "Gilpin County Sheriff's Office"
+  }
+},
+{
+  "type": "node",
+  "id": 366395838,
+  "lat": 39.7078616,
+  "lon": -104.8245495,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1678",
+    "gnis:feature_id": "2369877",
+    "name": "Aurora Police Department Mini-station"
+  }
+},
+{
+  "type": "node",
+  "id": 366395839,
+  "lat": 39.6416801,
+  "lon": -105.0267882,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1644",
+    "gnis:feature_id": "2369876",
+    "name": "Sheridan Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395842,
+  "lat": 39.4023289,
+  "lon": -104.8649736,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1876",
+    "gnis:feature_id": "2369878",
+    "name": "Douglas County Sheriff"
+  }
+},
+{
+  "type": "node",
+  "id": 366395846,
+  "lat": 39.8588924,
+  "lon": -105.0155331,
+  "tags": {
+    "addr:city": "Federal Heights",
+    "addr:housenumber": "2370",
+    "addr:postcode": "80260",
+    "addr:state": "CO",
+    "addr:street": "West 90th Avenue",
+    "amenity": "police",
+    "ele": "1670",
+    "gnis:feature_id": "2369883",
+    "name": "Federal Heights Police Department",
+    "operator": "City of Federal Heights"
+  }
+},
+{
+  "type": "node",
+  "id": 366395853,
+  "lat": 39.8283491,
+  "lon": -104.9384697,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1562",
+    "gnis:feature_id": "2369885",
+    "name": "Adams County Sheriff's Office Patrol Division"
+  }
+},
+{
+  "type": "node",
+  "id": 366395854,
+  "lat": 39.8697110,
+  "lon": -104.9860532,
+  "tags": {
+    "addr:city": "Thornton",
+    "addr:postcode": "80229",
+    "addr:state": "CO",
+    "addr:street": "Civic Center Drive",
+    "amenity": "police",
+    "ele": "1659",
+    "gnis:feature_id": "2369889",
+    "name": "Thornton Police Department",
+    "operator": "City of Thornton"
+  }
+},
+{
+  "type": "node",
+  "id": 366395859,
+  "lat": 39.6782000,
+  "lon": -105.0197599,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1641",
+    "gnis:feature_id": "2369891",
+    "name": "Denver Police Department District 4 Substation"
+  }
+},
+{
+  "type": "node",
+  "id": 366395861,
+  "lat": 39.7404174,
+  "lon": -104.9784126,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1566",
+    "addr:postcode": "80203",
+    "addr:state": "CO",
+    "addr:street": "Washington Street",
+    "amenity": "police",
+    "ele": "1610",
+    "gnis:feature_id": "2369890",
+    "name": "Denver Police Department District 6 Substation"
+  }
+},
+{
+  "type": "node",
+  "id": 366395869,
+  "lat": 39.8027632,
+  "lon": -105.0877707,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1629",
+    "gnis:feature_id": "2369892",
+    "name": "Arvada Police Chief"
+  }
+},
+{
+  "type": "node",
+  "id": 366395916,
+  "lat": 39.7261457,
+  "lon": -105.1071660,
+  "tags": {
+    "addr:city": "Lakewood",
+    "addr:housenumber": "690",
+    "addr:postcode": "80215",
+    "addr:state": "CO",
+    "addr:street": "Kipling Street",
+    "amenity": "police",
+    "ele": "1687",
+    "gnis:feature_id": "2369925",
+    "name": "Colorado Bureau of Investigation",
+    "phone": "+1-303-239-4300",
+    "website": "https://www.colorado.gov/cbi"
+  }
+},
+{
+  "type": "node",
+  "id": 366395980,
+  "lat": 39.6065315,
+  "lon": -105.0346599,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1629",
+    "gnis:feature_id": "2369934",
+    "name": "Columbine Valley Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 366395993,
+  "lat": 39.7388227,
+  "lon": -104.9911278,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1596",
+    "gnis:feature_id": "2369933",
+    "name": "Denver Sheriff Department Civil Division"
+  }
+},
+{
+  "type": "node",
+  "id": 366396002,
+  "lat": 39.7336562,
+  "lon": -105.1746170,
+  "tags": {
+    "addr:state": "CO",
+    "amenity": "police",
+    "ele": "1763",
+    "gnis:feature_id": "2369932",
+    "name": "Colorado State Patrol District 6 Golden Office",
+    "operator": "Colorado State Patrol",
+    "operator:short": "CSP",
+    "operator:wikidata": "Q5148950",
+    "operator:wikipedia": "en:Colorado State Patrol"
+  }
+},
+{
+  "type": "node",
+  "id": 423195931,
+  "lat": 40.0025624,
+  "lon": -105.0947497,
+  "tags": {
+    "amenity": "police",
+    "name": "Lafayette Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 1440734510,
+  "lat": 39.7795515,
+  "lon": -105.1205146,
+  "tags": {
+    "amenity": "police"
+  }
+},
+{
+  "type": "node",
+  "id": 1440734511,
+  "lat": 39.7784364,
+  "lon": -105.1135041,
+  "tags": {
+    "amenity": "police"
+  }
+},
+{
+  "type": "node",
+  "id": 1440734521,
+  "lat": 39.7775900,
+  "lon": -105.1143766,
+  "tags": {
+    "amenity": "police",
+    "name": "so3"
+  }
+},
+{
+  "type": "node",
+  "id": 1563131727,
+  "lat": 39.9579254,
+  "lon": -105.1711880,
+  "tags": {
+    "addr:housenumber": "405",
+    "addr:street": "Center Drive",
+    "amenity": "police",
+    "mapillary": "220979312822276",
+    "name": "Boulder Sheriff's Substation",
+    "note": "as there is no Superior Police department, Superior contracts with Boulder County Sheriff for law enforcement",
+    "operator": "Boulder County Sheriff",
+    "website": "https://www.superiorcolorado.gov/departments/public-safety/superior"
+  }
+},
+{
+  "type": "node",
+  "id": 1618343899,
+  "lat": 40.1176929,
+  "lon": -104.9386299,
+  "tags": {
+    "amenity": "police",
+    "name": "Firestone Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 1899479141,
+  "lat": 39.8847949,
+  "lon": -104.7745469,
+  "tags": {
+    "amenity": "police",
+    "name": "Northern Range Substation Commerce City Police",
+    "source": "Personal Knowledge/observation"
+  }
+},
+{
+  "type": "node",
+  "id": 2085392782,
+  "lat": 40.0228703,
+  "lon": -105.2236469,
+  "tags": {
+    "amenity": "police",
+    "name": "Boulder County Sheriff's Office"
+  }
+},
+{
+  "type": "node",
+  "id": 2627910116,
+  "lat": 39.8065430,
+  "lon": -104.8965298,
+  "tags": {
+    "addr:city": "Commerce City",
+    "addr:housenumber": "7887",
+    "addr:postcode": "80022",
+    "addr:state": "CO",
+    "addr:street": "East 60th Avenue",
+    "amenity": "police",
+    "name": "Commerce City Police Department",
+    "operator": "Commerce City",
+    "phone": "+1-303-288-1535",
+    "website": "https://www.c3gov.com/index.aspx?NID=17"
+  }
+},
+{
+  "type": "node",
+  "id": 2660077194,
+  "lat": 39.7768922,
+  "lon": -105.0593799,
+  "tags": {
+    "addr:city": "Lakeside",
+    "addr:housenumber": "5801",
+    "addr:postcode": "80212",
+    "addr:state": "CO",
+    "addr:street": "West 44th Avenue",
+    "addr:unit": "A",
+    "amenity": "police",
+    "name": "Lakeside Police Department",
+    "operator": "Town of Lakeside"
+  }
+},
+{
+  "type": "node",
+  "id": 2847479615,
+  "lat": 39.7464933,
+  "lon": -104.9051499,
+  "tags": {
+    "amenity": "police",
+    "name": "Campus Security & Parking"
+  }
+},
+{
+  "type": "node",
+  "id": 2884805871,
+  "lat": 39.6459861,
+  "lon": -105.0077464,
+  "tags": {
+    "addr:city": "Sheridan",
+    "addr:housenumber": "3960",
+    "addr:postcode": "80110",
+    "addr:street": "River Point Parkway",
+    "amenity": "police",
+    "name": "Sheridan Police"
+  }
+},
+{
+  "type": "node",
+  "id": 2922911825,
+  "lat": 39.7281498,
+  "lon": -104.8266090,
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "700",
+    "addr:postcode": "80011",
+    "addr:street": "Potomac Street",
+    "amenity": "hospital",
+    "beds": "37",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "level": "2",
+    "name": "Kindred Hospital Aurora",
+    "note": "transitional care hospital",
+    "old_name": "Triumph Healthcare",
+    "operator": "Kindred Healthcare",
+    "operator:wikidata": "Q921363",
+    "operator:wikipedia": "en:Kindred Healthcare",
+    "phone": "+1-303-857-8333",
+    "website": "http://www.khaurora.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3219047365,
+  "lat": 39.7392141,
+  "lon": -104.9935570,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "490",
+    "addr:postcode": "80202",
+    "addr:street": "West Colfax Avenue",
+    "amenity": "police",
+    "check_date": "2026-08-16",
+    "name": "Denver Sheriff Department",
+    "website": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Sheriff-Department"
+  }
+},
+{
+  "type": "node",
+  "id": 3394805280,
+  "lat": 39.7381727,
+  "lon": -104.9923113,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1371",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Cherokee Street",
+    "amenity": "police",
+    "check_date": "2026-08-16",
+    "name": "Denver Crime Laboratory",
+    "phone": "+1 720-337-2010",
+    "website": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Police-Department/Crime-Information/Denver-Crime-Laboratory"
+  }
+},
+{
+  "type": "node",
+  "id": 3399819764,
+  "lat": 39.7284644,
+  "lon": -104.9907090,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "777",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Bannock Street",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Denver Health Medical Center Emergency Department Trauma Center",
+    "opening_hours": "24/7",
+    "phone": "+1-303-602-8100",
+    "website": "https://www.denverhealth.org/services/emergency-medicine"
+  }
+},
+{
+  "type": "node",
+  "id": 3399825687,
+  "lat": 39.7276243,
+  "lon": -104.9908679,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "777",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Bannock Street",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "paediatrics",
+    "name": "Denver Health Medical Emergency Center for Children",
+    "opening_hours": "24/7",
+    "phone": "+1-303-436-6000",
+    "website": "https://www.denverhealth.org/services/emergency-medicine/pediatric-emergency-urgent-care"
+  }
+},
+{
+  "type": "node",
+  "id": 4277550071,
+  "lat": 39.7806033,
+  "lon": -105.0029314,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1311",
+    "addr:postcode": "80211",
+    "addr:state": "CO",
+    "addr:street": "West 46th Avenue",
+    "amenity": "police",
+    "name": "Denver Police District 1 Station"
+  }
+},
+{
+  "type": "node",
+  "id": 4334670980,
+  "lat": 39.8285183,
+  "lon": -104.9384270,
+  "tags": {
+    "amenity": "police",
+    "name": "Rampart Search and Rescue",
+    "note": "Meets on the second floor of the Adams County Sheriff's substation.",
+    "phone": "+1-303-227-1574",
+    "website": "https://www.rampartsar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5523640617,
+  "lat": 39.7461762,
+  "lon": -104.9710857,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1375",
+    "addr:postcode": "80218",
+    "addr:state": "CO",
+    "addr:street": "East 19th Avenue",
+    "alt_name": "Saint Joseph Hospital",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Saint Joseph Hospital",
+    "old_name": "Exempla Saint Joseph Hospital",
+    "operator": "Intermountain Healthcare",
+    "operator:type": "private",
+    "operator:wikidata": "Q6047563",
+    "phone": "+1-303-812-2000",
+    "source": "DigitalGlobe-Standard",
+    "website": "https://intermountainhealthcare.org/locations/intermountain-health-saint-joseph-hospital",
+    "wikidata": "Q5419994"
+  }
+},
+{
+  "type": "node",
+  "id": 6260128242,
+  "lat": 39.6020977,
+  "lon": -104.7092520,
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "6290",
+    "addr:postcode": "80016",
+    "addr:state": "CO",
+    "addr:street": "South Main Street",
+    "addr:unit": "101",
+    "amenity": "police",
+    "name": "APD Southlands Security Office",
+    "operator": "Aurora Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 7891768958,
+  "lat": 39.7513417,
+  "lon": -105.2244250,
+  "tags": {
+    "addr:city": "Golden",
+    "addr:housenumber": "1400",
+    "addr:postcode": "80401",
+    "addr:state": "CO",
+    "addr:street": "Maple Street",
+    "addr:unit": "118",
+    "amenity": "police",
+    "level": "0",
+    "name": "Mines Police Department",
+    "opening_hours": "Mo-Fr 08:00-16:00",
+    "operator": "Colorado School of Mines",
+    "phone": "+1-303-273-3333",
+    "website": "https://www.mines.edu/campus-safety/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7926821696,
+  "lat": 39.8615737,
+  "lon": -105.0487606,
+  "tags": {
+    "amenity": "police",
+    "check_date": "2026-08-28",
+    "name": "Westminster Police Department",
+    "phone": "+1-303-658-4360"
+  }
+},
+{
+  "type": "node",
+  "id": 9669356999,
+  "lat": 39.6988101,
+  "lon": -104.7701977,
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "1104",
+    "addr:postcode": "80011",
+    "addr:state": "CO",
+    "addr:street": "South Aspen Street",
+    "amenity": "police",
+    "check_date": "2026-04-27",
+    "description": "Security guard for Mississippi Gate.",
+    "name": "Mississippi Gate",
+    "opening_hours": "24/7",
+    "operator": "Buckley SFB",
+    "ref": "1555"
+  }
+},
+{
+  "type": "node",
+  "id": 10609119158,
+  "lat": 39.9350390,
+  "lon": -104.9021652,
+  "tags": {
+    "amenity": "police",
+    "name": "Fossil Ridge Station",
+    "operator": "City of Thornton"
+  }
+},
+{
+  "type": "node",
+  "id": 10869502299,
+  "lat": 39.7814708,
+  "lon": -104.8822514,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "4650",
+    "addr:postcode": "80238",
+    "addr:street": "Central Park Boulevard",
+    "amenity": "hospital",
+    "beds": "40",
+    "healthcare": "rehabilitation",
+    "name": "Reunion Rehabilitation Hospital Denver",
+    "phone": "+1-720-734-3500",
+    "website": "https://reunionrehabhospital.com/locations/denver"
+  }
+},
+{
+  "type": "node",
+  "id": 10869510195,
+  "lat": 39.5745418,
+  "lon": -105.0000982,
+  "tags": {
+    "addr:city": "Littleton",
+    "addr:housenumber": "1001",
+    "addr:postcode": "80120",
+    "addr:street": "West Mineral Avenue",
+    "amenity": "hospital",
+    "beds": "60",
+    "healthcare": "hospital",
+    "healthcare:speciality": "physiatry",
+    "name": "Encompass Health Rehabilitation Hospital of Littleton",
+    "operator": "Encompass Health",
+    "operator:type": "private",
+    "operator:wikidata": "Q5690400",
+    "phone": "+1-303-334-1100",
+    "website": "https://encompasshealth.com/locations/littletonrehab"
+  }
+},
+{
+  "type": "node",
+  "id": 10869512210,
+  "lat": 39.8874695,
+  "lon": -105.0683388,
+  "tags": {
+    "addr:city": "Westminster",
+    "addr:housenumber": "6500",
+    "addr:postcode": "80020",
+    "addr:state": "CO",
+    "addr:street": "West 104th Avenue",
+    "amenity": "hospital",
+    "beds": "36",
+    "healthcare": "rehabilitation",
+    "name": "PAM Health Rehabilitation Hospital of Westminster",
+    "old_name": "SCL Health Community Hospital - Westminster",
+    "operator": "PAM Health",
+    "operator:wikidata": "Q119021882",
+    "phone": "+1-817-994-9575",
+    "website": "https://pamhealth.com/facilities/find-facility/rehabilitation-hospitals/pam-health-rehabilitation-hospital-westminster"
+  }
+},
+{
+  "type": "node",
+  "id": 10869546329,
+  "lat": 40.1620559,
+  "lon": -105.0585095,
+  "tags": {
+    "addr:city": "Longmont",
+    "addr:housenumber": "1750",
+    "addr:postcode": "80504",
+    "addr:state": "CO",
+    "addr:street": "East Ken Pratt Boulevard",
+    "amenity": "hospital",
+    "beds": "57",
+    "healthcare": "hospital",
+    "name": "Longs Peak Hospital",
+    "operator": "University of Colorado Health",
+    "operator:wikidata": "Q30287856",
+    "phone": "+1-720-718-3005",
+    "website": "https://www.uchealth.org/locations/uchealth-longs-peak-hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 12179450944,
+  "lat": 39.6990769,
+  "lon": -104.9359915,
+  "tags": {
+    "addr:city": "Glendale",
+    "addr:housenumber": "950",
+    "addr:postcode": "80246",
+    "addr:state": "CO",
+    "addr:street": "South Birch Street",
+    "amenity": "police",
+    "ele": "1639",
+    "emergency": "psap",
+    "gnis:feature_id": "2369888",
+    "name": "Glendale Police Department"
+  }
+},
+{
+  "type": "node",
+  "id": 12198381962,
+  "lat": 39.7888679,
+  "lon": -104.5498000,
+  "tags": {
+    "amenity": "police",
+    "name": "Colorado State Trooper Office",
+    "operator": "Colorado State Patrol",
+    "operator:short": "CSP",
+    "operator:wikidata": "Q5148950"
+  }
+},
+{
+  "type": "node",
+  "id": 12256482763,
+  "lat": 40.0026041,
+  "lon": -105.1020576,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "operator": "AdventHealth",
+    "operator:wikidata": "Q3509447"
+  }
+},
+{
+  "type": "node",
+  "id": 12560027827,
+  "lat": 39.6564303,
+  "lon": -105.0484870,
+  "tags": {
+    "addr:housenumber": "3100 S Sheridan Blvd. #A20",
+    "amenity": "police",
+    "name": "Bear Valley Cop Shop"
+  }
+},
+{
+  "type": "node",
+  "id": 13796213951,
+  "lat": 39.5200314,
+  "lon": -104.8449820,
+  "tags": {
+    "addr:city": "Lone Tree",
+    "addr:housenumber": "12707",
+    "addr:postcode": "80134",
+    "addr:state": "CO",
+    "addr:street": "High Note Avenue",
+    "amenity": "police",
+    "name": "Lone Tree Police Station",
+    "operator": "City of Lone Tree"
+  }
+},
+{
+  "type": "way",
+  "id": 39991090,
+  "center": {
+    "lat": 39.5442116,
+    "lon": -104.9446386
+  },
+  "tags": {
+    "addr:city": "Highlands Ranch",
+    "addr:housenumber": "9475",
+    "addr:postcode": "80126",
+    "addr:state": "CO",
+    "addr:street": "South University Boulevard",
+    "amenity": "hospital",
+    "building": "hospital",
+    "check_date": "2024-08-13",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "UCHealth Highlands Ranch Medical Center",
+    "opening_hours": "Mo-Fr 07:00-18:00",
+    "operator": "University of Colorado Health",
+    "operator:wikidata": "Q30287856",
+    "phone": "+1-303-470-4071",
+    "website": "https://www.uchealth.org/locations/uchealth-highlands-ranch-medical-center/"
+  }
+},
+{
+  "type": "way",
+  "id": 43981462,
+  "center": {
+    "lat": 39.7310527,
+    "lon": -105.2013106
+  },
+  "tags": {
+    "addr:city": "Golden",
+    "addr:housenumber": "200",
+    "addr:postcode": "80419",
+    "addr:state": "CO",
+    "addr:street": "Jefferson County Parkway",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Jefferson County Sheriff's Office Headquarters"
+  }
+},
+{
+  "type": "way",
+  "id": 43981644,
+  "center": {
+    "lat": 39.7305811,
+    "lon": -105.2006107
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "government": "police"
+  }
+},
+{
+  "type": "way",
+  "id": 46938870,
+  "center": {
+    "lat": 40.0068079,
+    "lon": -105.2609917
+  },
+  "tags": {
+    "addr:city": "Boulder",
+    "addr:housenumber": "1050",
+    "addr:state": "CO",
+    "addr:street": "Regent Drive",
+    "amenity": "police",
+    "building": "yes",
+    "building:levels": "3",
+    "ele": "1635",
+    "name": "Police and Parking Services Center",
+    "operator": "University of Colorado Boulder",
+    "roof:material": "roof_tiles",
+    "short_name": "PDPS"
+  }
+},
+{
+  "type": "way",
+  "id": 54777778,
+  "center": {
+    "lat": 39.8825595,
+    "lon": -105.0913355
+  },
+  "tags": {
+    "addr:city": "Westminster",
+    "addr:housenumber": "8405",
+    "addr:postcode": "80021",
+    "addr:state": "CO",
+    "addr:street": "Church Ranch Boulevard",
+    "amenity": "hospital",
+    "contact:phone": "+1 303 466 7391",
+    "contact:website": "http://www.devereux.org/site/PageServer?pagename=co_contact",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "healthcare:speciality": "psychiatry",
+    "name": "Devereux Cleo Wallace"
+  }
+},
+{
+  "type": "way",
+  "id": 93160691,
+  "center": {
+    "lat": 39.5288966,
+    "lon": -104.8712604
+  },
+  "tags": {
+    "addr:city": "Lone Tree",
+    "addr:housenumber": "10101",
+    "addr:postcode": "80124",
+    "addr:state": "CO",
+    "addr:street": "RidgeGate Parkway",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "gnis:feature_id": "2369964",
+    "healthcare": "hospital",
+    "name": "HCA HealthONE Sky Ridge",
+    "opening_hours": "24/7",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "phone": "+1 720 225 1000",
+    "website": "https://www.healthonecares.com/locations/sky-ridge",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 125738475,
+  "center": {
+    "lat": 39.7785897,
+    "lon": -104.8497361
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "12025",
+    "addr:postcode": "80239",
+    "addr:state": "CO",
+    "addr:street": "East 45th Avenue",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Denver 911 Center / Denver Police District 5 Station",
+    "note": "https://www.denvergov.org/files/assets/public/v/3/contract-administration/documents/agenda/202160233-pre-bid-agenda.pdf",
+    "website": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Public-Safety/Contact-Public-Safety"
+  }
+},
+{
+  "type": "way",
+  "id": 132689707,
+  "center": {
+    "lat": 39.7811949,
+    "lon": -104.8485964
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "amenity": "police",
+    "building": "public",
+    "ele": "1618",
+    "name": "DPD District 5 Substation",
+    "operator": "Denver Police Department"
+  }
+},
+{
+  "type": "way",
+  "id": 133071510,
+  "center": {
+    "lat": 39.7479630,
+    "lon": -104.8315398
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "13347",
+    "addr:postcode": "80045",
+    "addr:street": "East Montview Boulevard",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Aurora Police Department District 1"
+  }
+},
+{
+  "type": "way",
+  "id": 133079693,
+  "center": {
+    "lat": 39.7461584,
+    "lon": -104.8427338
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housename": "U09",
+    "addr:housenumber": "12454",
+    "addr:postcode": "80045",
+    "addr:state": "CO",
+    "addr:street": "East 19th Place",
+    "alt_name": "Anschutz Medical Campus Building 407",
+    "amenity": "police",
+    "building": "yes",
+    "name": "University Police (Building 407)",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 133848672,
+  "center": {
+    "lat": 39.5471962,
+    "lon": -104.7693021
+  },
+  "tags": {
+    "addr:city": "Parker",
+    "addr:housenumber": "9395",
+    "addr:postcode": "80138",
+    "addr:state": "CO",
+    "addr:street": "Crown Crest Boulevard",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "AdventHealth Parker Hospital",
+    "opening_hours": "24/7",
+    "operator": "AdventHealth",
+    "operator:type": "private",
+    "operator:wikidata": "Q3509447",
+    "phone": "+1 303 269 4000",
+    "website": "https://www.adventhealth.com/hospital/adventhealth-parker",
+    "wikidata": "Q97185262",
+    "wikipedia": "en:List of AdventHealth hospitals"
+  }
+},
+{
+  "type": "way",
+  "id": 188990855,
+  "center": {
+    "lat": 39.6868563,
+    "lon": -104.9600930
+  },
+  "tags": {
+    "addr:housenumber": "1625",
+    "addr:state": "CO",
+    "addr:street": "South University Boulevard",
+    "amenity": "police",
+    "building": "yes",
+    "building:levels": "2",
+    "check_date": "2026-12-09",
+    "gnis:feature_id": "2369901",
+    "name": "Denver Police Department District 3 Substation"
+  }
+},
+{
+  "type": "way",
+  "id": 222046312,
+  "center": {
+    "lat": 39.3709029,
+    "lon": -104.8583301
+  },
+  "tags": {
+    "addr:city": "Castle Rock",
+    "addr:housenumber": "100",
+    "addr:postcode": "80104",
+    "addr:state": "CO",
+    "addr:street": "North Perry Street",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Castle Rock Police Department",
+    "opening_hours": "24/7",
+    "phone": "+1-303-663-6100",
+    "source": "local knowledge"
+  }
+},
+{
+  "type": "way",
+  "id": 222906110,
+  "center": {
+    "lat": 39.4075701,
+    "lon": -104.8671222
+  },
+  "tags": {
+    "addr:city": "Castle Rock",
+    "addr:housenumber": "4600",
+    "addr:postcode": "80109",
+    "addr:state": "CO",
+    "addr:street": "Castleton Court",
+    "amenity": "police",
+    "building": "office",
+    "building:levels": "1",
+    "level": "0",
+    "name": "Colorado State Patrol Castle Rock Troop Office 1C",
+    "opening_hours": "24/7",
+    "operator": "Colorado State Patrol",
+    "operator:short": "CSP",
+    "operator:wikidata": "Q5148950",
+    "phone": "+1-303-688-3115",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 224812039,
+  "center": {
+    "lat": 39.6034166,
+    "lon": -104.9111340
+  },
+  "tags": {
+    "addr:city": "Centennial",
+    "addr:housenumber": "6244",
+    "addr:postcode": "80111",
+    "addr:state": "CO",
+    "addr:street": "South Niagara Way",
+    "amenity": "hospital",
+    "contact:facebook": "https://www.facebook.com/people/Sound-Bites-Speech-Feeding-Therapy/61594389401760/",
+    "contact:instagram": "https://www.instagram.com/soundbitespeds",
+    "description": "Sound Bites Speech & Feeding Therapy provides individualized pediatric speech therapy in Denver, feeding and swallowing therapy, and AAC services. Based in Centennial, CO, our mobile practice offers evaluations, personalized treatment, and caregiver coach",
+    "email": "sydney@soundbitespeds.com",
+    "healthcare": "hospital",
+    "healthcare:speciality": "systemic",
+    "mobile": "+1-720-927-8567",
+    "name": "Sound Bites Speech and Feeding Therapy",
+    "opening_hours": "Mon-Sat: 8:00 AM–6:00 PM",
+    "operator": "Sydney Howard",
+    "operator:type": "private",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "website": "https://soundbitespeds.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 229234684,
+  "center": {
+    "lat": 39.5326469,
+    "lon": -104.7725459
+  },
+  "tags": {
+    "addr:city": "Parker",
+    "addr:housenumber": "18600",
+    "addr:postcode": "80134",
+    "addr:state": "CO",
+    "addr:street": "Lincoln Meadows Parkway",
+    "amenity": "police",
+    "building": "public",
+    "name": "Parker Police Department",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 230175794,
+  "center": {
+    "lat": 39.9520487,
+    "lon": -105.1483597
+  },
+  "tags": {
+    "addr:city": "Louisville",
+    "addr:housenumber": "2255",
+    "addr:postcode": "80027",
+    "addr:state": "CO",
+    "addr:street": "South 88th Street",
+    "amenity": "hospital",
+    "building": "hospital",
+    "ele": "1672",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "healthcare:speciality": "psychiatry",
+    "name": "Centennial Peaks Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 233763208,
+  "center": {
+    "lat": 39.7489769,
+    "lon": -104.8848913
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "2155",
+    "addr:postcode": "80238",
+    "addr:state": "CO",
+    "addr:street": "North Akron Way",
+    "amenity": "police",
+    "building": "school",
+    "ele": "1622",
+    "gnis:feature_id": "2369859",
+    "name": "Denver Police Academy"
+  }
+},
+{
+  "type": "way",
+  "id": 259154192,
+  "center": {
+    "lat": 39.9639606,
+    "lon": -104.7686877
+  },
+  "tags": {
+    "addr:city": "Brighton",
+    "addr:housenumber": "1600",
+    "addr:postcode": "80601",
+    "addr:state": "CO",
+    "addr:street": "Prairie Center Parkway",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Platte Valley Hospital",
+    "opening_hours": "24/7",
+    "operator": "Intermountain Healthcare",
+    "operator:type": "private",
+    "operator:wikidata": "Q6047563",
+    "phone": "+1 303 498 1600;+1 303-659-5800",
+    "website": "https://intermountainhealthcare.org/locations/intermountain-health-platte-valley-hospital",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 281481659,
+  "center": {
+    "lat": 39.6901481,
+    "lon": -104.8328339
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "1501",
+    "addr:postcode": "80012",
+    "addr:state": "CO",
+    "addr:street": "South Potomac Street",
+    "amenity": "hospital",
+    "beds": "346",
+    "emergency": "yes",
+    "gnis:feature_id": "2088750",
+    "healthcare": "hospital",
+    "name": "The Medical Center Of Aurora",
+    "old_name": "Aurora Regional Medical Center",
+    "opening_hours": "24/7",
+    "operator": "HCA",
+    "operator:wikidata": "Q1630431",
+    "operator:wikipedia": "en:HCA Healthcare",
+    "phone": "+1 303 695 2600",
+    "source": "Bing",
+    "website": "https://auroramed.com/",
+    "wikidata": "Q7750861"
+  }
+},
+{
+  "type": "way",
+  "id": 282213151,
+  "center": {
+    "lat": 39.6699454,
+    "lon": -104.9758624
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "2525",
+    "addr:postcode": "80210",
+    "addr:state": "CO",
+    "addr:street": "South Downing Street",
+    "amenity": "hospital",
+    "beds": "368",
+    "emergency": "yes",
+    "gnis:feature_id": "184879",
+    "healthcare": "hospital",
+    "healthcare:speciality": "orthopaedics;cardiology;transplant;oncology;psychiatry",
+    "name": "AdventHealth Porter Hospital",
+    "opening_hours": "24/7",
+    "operator": "AdventHealth",
+    "operator:type": "private",
+    "operator:wikidata": "Q3509447",
+    "phone": "+1-303-778-1955",
+    "source": "Bing",
+    "website": "https://www.centura.org/locations/porter-adventist-hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 283905706,
+  "center": {
+    "lat": 39.6540609,
+    "lon": -104.9802372
+  },
+  "tags": {
+    "addr:city": "Englewood",
+    "addr:housenumber": "501",
+    "addr:postcode": "80113",
+    "addr:state": "CO",
+    "addr:street": "East Hampden Avenue",
+    "amenity": "hospital",
+    "beds": "408",
+    "emergency": "yes",
+    "gnis:feature_id": "184797",
+    "healthcare": "hospital",
+    "name": "Swedish Medical Center",
+    "opening_hours": "24/7",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "operator:wikipedia": "en:HCA Healthcare",
+    "phone": "+1 303 788 5000",
+    "website": "https://www.healthonecares.com/locations/swedish",
+    "wikidata": "Q7654751",
+    "wikipedia": "en:Swedish Medical Center (Colorado)"
+  }
+},
+{
+  "type": "way",
+  "id": 292811605,
+  "center": {
+    "lat": 39.7421317,
+    "lon": -104.8347914
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "13123",
+    "addr:postcode": "80045",
+    "addr:state": "CO",
+    "addr:street": "East 16th Avenue",
+    "addr:unit": "Bld A",
+    "amenity": "hospital",
+    "building": "yes",
+    "building:levels": "4",
+    "check_date": "2026-10-23",
+    "description": "Level 1 pediatric trauma center equipped to handle any pediatric emergency for kids from birth through young adulthood.",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Children's Hospital Colorado Anschutz Medical Campus, Aurora",
+    "opening_hours": "24/7",
+    "phone": "+1 720 777 1234",
+    "website": "https://www.childrenscolorado.org/about/locations/aurora"
+  }
+},
+{
+  "type": "way",
+  "id": 293386461,
+  "center": {
+    "lat": 39.7424390,
+    "lon": -104.8426795
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housename": "(AIP2)",
+    "addr:housenumber": "12505",
+    "addr:postcode": "80045",
+    "addr:state": "CO",
+    "addr:street": "East 16th Avenue",
+    "amenity": "hospital",
+    "building": "office",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Anschutz Inpatient Pavilion 2 & Emergency Department (University Hospital)",
+    "operator": "University of Colorado Health",
+    "operator:wikidata": "Q30287856",
+    "phone": "+1-720-848-0000",
+    "source": "Bing",
+    "website": "https://www.uchealth.org/locations/uchealth-anschutz-inpatient-pavilion-2-university-of-colorado-hospital/"
+  }
+},
+{
+  "type": "way",
+  "id": 293936800,
+  "center": {
+    "lat": 39.7444131,
+    "lon": -104.8451052
+  },
+  "tags": {
+    "addr:housenumber": "1793",
+    "addr:postcode": "80045",
+    "addr:state": "CO",
+    "addr:street": "Quentin Street",
+    "amenity": "hospital",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "name": "Marion Downs Hearing Center",
+    "phone": "+1-720-848-3042",
+    "source": "bing",
+    "website": "https://www.mariondowns.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 296126605,
+  "center": {
+    "lat": 39.7638799,
+    "lon": -104.9957239
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "3381",
+    "addr:postcode": "80216",
+    "addr:state": "CO",
+    "addr:street": "Park Avenue West",
+    "amenity": "police",
+    "building": "commercial",
+    "building:levels": "1",
+    "name": "Traffic Investigation Bureau"
+  }
+},
+{
+  "type": "way",
+  "id": 296126793,
+  "center": {
+    "lat": 39.7649946,
+    "lon": -104.9963829
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "3405",
+    "addr:postcode": "80216",
+    "addr:state": "CO",
+    "addr:street": "Park Avenue West",
+    "amenity": "police",
+    "building": "commercial",
+    "name": "Denver Police Department Training Facility"
+  }
+},
+{
+  "type": "way",
+  "id": 312651107,
+  "center": {
+    "lat": 39.8440376,
+    "lon": -105.0779571
+  },
+  "tags": {
+    "addr:housenumber": "8110",
+    "addr:state": "CO",
+    "addr:street": "Vance Drive",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Arvada Police Lake Arbor Community Substation",
+    "source": "http://coloradocommunitymedia.com/stories/Community-stations-launch,146716"
+  }
+},
+{
+  "type": "way",
+  "id": 318662867,
+  "center": {
+    "lat": 39.7678264,
+    "lon": -104.8629010
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housename": "Building 19-20/Palmer",
+    "addr:housenumber": "10500",
+    "addr:state": "CO",
+    "addr:street": "Smith Road",
+    "amenity": "police",
+    "building": "yes",
+    "ele": "1611",
+    "gnis:feature_id": "2369902",
+    "name": "Denver County Jail Community Corrections Work Release",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 318662938,
+  "center": {
+    "lat": 39.7673836,
+    "lon": -104.8642742
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "10500",
+    "addr:state": "CO",
+    "addr:street": "Smith Road",
+    "amenity": "police",
+    "building": "yes",
+    "ele": "1611",
+    "gnis:feature_id": "2369902",
+    "name": "Denver Sheriff Department County Jail Division"
+  }
+},
+{
+  "type": "way",
+  "id": 329064919,
+  "center": {
+    "lat": 39.7531380,
+    "lon": -105.0616561
+  },
+  "tags": {
+    "addr:city": "Edgewater",
+    "addr:housenumber": "5901",
+    "addr:postcode": "80214",
+    "addr:street": "West 25th Avenue",
+    "amenity": "police",
+    "building": "public"
+  }
+},
+{
+  "type": "way",
+  "id": 330700736,
+  "center": {
+    "lat": 39.7452813,
+    "lon": -104.9678241
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1830",
+    "addr:postcode": "80218",
+    "addr:state": "CO",
+    "addr:street": "Franklin Street",
+    "amenity": "hospital",
+    "building": "hospital",
+    "building:colour": "#f5deb3",
+    "building:levels": "5",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "paediatrics",
+    "name": "Children's Hospital Colorado Uptown Denver",
+    "opening_hours": "Mo-Fr 08:00-17:00 \"Specialty Clinic\"; 07:00-00:00 \"Urgent Care\"; 24/7 \"Emergency\"",
+    "operator": "Children's Hospital Colorado",
+    "phone": "+1 720 777 1360",
+    "roof:colour": "#4c4c4c",
+    "urgent_care": "07:00-24:00",
+    "website": "https://www.childrenscolorado.org/your-visit/locations/uptown-denver/"
+  }
+},
+{
+  "type": "way",
+  "id": 332460005,
+  "center": {
+    "lat": 39.9698647,
+    "lon": -105.0865563
+  },
+  "tags": {
+    "addr:city": "Lafayette",
+    "addr:housenumber": "200",
+    "addr:postcode": "80026",
+    "addr:state": "CO",
+    "addr:street": "Exempla Circle",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Good Samaritan Hospital",
+    "opening_hours": "24/7",
+    "operator": "Intermountain Healthcare",
+    "operator:type": "private",
+    "operator:wikidata": "Q6047563",
+    "phone": "+1 303 689 4000",
+    "website": "https://www.intermountainhealth.org/locations/intermountain-health-good-samaritan-hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 334359537,
+  "center": {
+    "lat": 39.9516225,
+    "lon": -105.1515263
+  },
+  "tags": {
+    "addr:city": "Louisville",
+    "addr:housenumber": "100",
+    "addr:postcode": "80027",
+    "addr:state": "CO",
+    "addr:street": "Health Park Drive",
+    "amenity": "hospital",
+    "beds": "114",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "AdventHealth Avista Hospital",
+    "opening_hours": "24/7",
+    "operator": "AdventHealth",
+    "operator:type": "private_non_profit",
+    "operator:wikidata": "Q3509447",
+    "phone": "+1 303 673 1000",
+    "website": "https://www.adventhealth.com/hospital/adventhealth-avista"
+  }
+},
+{
+  "type": "way",
+  "id": 335526634,
+  "center": {
+    "lat": 39.6863295,
+    "lon": -104.8862319
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1641",
+    "addr:postcode": "80231",
+    "addr:state": "CO",
+    "addr:street": "South Parker Road",
+    "amenity": "police",
+    "building": "public",
+    "building:levels": "1",
+    "emergency:phone": "911",
+    "name": "Arapahoe County Sheriff Precinct 5 Substation",
+    "old_name": "Noor Adult Day Care",
+    "phone": "+1-303-795-4711",
+    "phone:detentions": "(720) 874-3500",
+    "phone:headquarters": "(720) 874-3600",
+    "source": "Bing",
+    "website": "https://www.arapahoegov.com/1721/Sheriffs-Office"
+  }
+},
+{
+  "type": "way",
+  "id": 335795902,
+  "center": {
+    "lat": 39.9082009,
+    "lon": -105.1485106
+  },
+  "tags": {
+    "addr:city": "Broomfield",
+    "addr:housenumber": "11600",
+    "addr:postcode": "80021",
+    "addr:state": "CO",
+    "addr:street": "Ridge Parkway",
+    "amenity": "police",
+    "name": "City and County of Broomfield Detention Center and Training Facility",
+    "operator": "City and County of Broomfield"
+  }
+},
+{
+  "type": "way",
+  "id": 337262795,
+  "center": {
+    "lat": 39.9557408,
+    "lon": -104.9913181
+  },
+  "tags": {
+    "addr:city": "Westminster",
+    "addr:housenumber": "14300",
+    "addr:postcode": "80023",
+    "addr:state": "CO",
+    "addr:street": "Orchard Parkway",
+    "amenity": "hospital",
+    "beds": "92",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Saint Anthony North Hospital",
+    "opening_hours": "24/7",
+    "operator": "CommonSpirit Health",
+    "operator:wikidata": "Q85753582",
+    "phone": "+1 720 627 0000",
+    "website": "https://www.mountain.commonspirit.org/location/st-anthony-north-hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 338427518,
+  "center": {
+    "lat": 39.9276056,
+    "lon": -104.9232282
+  },
+  "tags": {
+    "addr:city": "Thornton",
+    "addr:housenumber": "12793",
+    "addr:postcode": "80602",
+    "addr:state": "CO",
+    "addr:street": "Holly Street",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "HCA HealthONE Northeast ER",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "phone": "+1 303 280 6640",
+    "website": "https://www.healthonecares.com/locations/northeast-er"
+  }
+},
+{
+  "type": "way",
+  "id": 343008934,
+  "center": {
+    "lat": 39.6975215,
+    "lon": -104.7682631
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "1100",
+    "addr:postcode": "80011",
+    "addr:state": "CO",
+    "addr:street": "South Aspen Street",
+    "addr:unit": "1550",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Office of Special Investigations",
+    "operator": "USAF",
+    "ref": "1550"
+  }
+},
+{
+  "type": "way",
+  "id": 367179590,
+  "center": {
+    "lat": 39.9207262,
+    "lon": -105.0684984
+  },
+  "tags": {
+    "addr:city": "Broomfield",
+    "addr:housenumber": "7",
+    "addr:postcode": "80020",
+    "addr:state": "CO",
+    "addr:street": "Descombes Drive",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Broomfield City & County Police",
+    "phone": "+1 303-438-6400"
+  }
+},
+{
+  "type": "way",
+  "id": 384890796,
+  "center": {
+    "lat": 40.0163519,
+    "lon": -105.2368921
+  },
+  "tags": {
+    "addr:city": "Boulder",
+    "addr:housenumber": "4747",
+    "addr:postcode": "80301",
+    "addr:state": "CO",
+    "addr:street": "Arapahoe Avenue",
+    "amenity": "hospital",
+    "check_date": "2026-10-16",
+    "emergency": "yes",
+    "gnis:feature_id": "2036554",
+    "healthcare": "hospital",
+    "name": "Foothills Hospital",
+    "opening_hours": "24/7",
+    "operator": "Boulder Community Health",
+    "operator:wikidata": "Q117219554",
+    "phone": "+1 303 415 7000",
+    "website": "https://www.bch.org/locations/foothills-hospital/"
+  }
+},
+{
+  "type": "way",
+  "id": 452931772,
+  "center": {
+    "lat": 39.9124362,
+    "lon": -104.9841534
+  },
+  "tags": {
+    "addr:city": "Northglenn",
+    "addr:housenumber": "11900",
+    "addr:postcode": "80233",
+    "addr:state": "CO",
+    "addr:street": "Grant Street",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Saint Joseph Hospital Emergency Department - Northglenn",
+    "opening_hours": "24/7",
+    "operator": "Intermountain Healthcare",
+    "operator:type": "private",
+    "operator:wikidata": "Q6047563",
+    "website": "https://intermountainhealthcare.org/locations/saint-joseph-hospital-emergency-department-northglenn"
+  }
+},
+{
+  "type": "way",
+  "id": 469804007,
+  "center": {
+    "lat": 39.7627237,
+    "lon": -105.0902932
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 470728580,
+  "center": {
+    "lat": 40.0023939,
+    "lon": -104.9932170
+  },
+  "tags": {
+    "addr:city": "Broomfield",
+    "addr:housenumber": "469",
+    "addr:postcode": "80023",
+    "addr:state": "CO",
+    "addr:street": "West State Highway 7",
+    "amenity": "hospital",
+    "description": "24/7 urgent and inpatient care center located between Boulder and North Denver.",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "name": "Children's Hospital Colorado North Campus, Broomfield",
+    "note": "24/7 Urgent Care Specialist Care Observation and Inpatient Care up to 72 hours Rehabilitation and Sports Physical Therapy Diagnostics and Imaging",
+    "opening_hours": "24/7",
+    "operator": "Children's Hospital Colorado",
+    "phone": "+1 720 777 1340",
+    "website": "https://www.childrenscolorado.org/your-visit/locations/north-campus/"
+  }
+},
+{
+  "type": "way",
+  "id": 471111236,
+  "center": {
+    "lat": 39.8507969,
+    "lon": -104.9804031
+  },
+  "tags": {
+    "addr:city": "Thornton",
+    "addr:housenumber": "8451",
+    "addr:postcode": "80229",
+    "addr:state": "CO",
+    "addr:street": "Pearl Street",
+    "amenity": "hospital",
+    "emergency": "no",
+    "gnis:feature_id": "2369950",
+    "healthcare": "hospital",
+    "name": "Vibra Hospital of Denver",
+    "old_name": "North Valley Hospital",
+    "operator": "Vibra Healthcare",
+    "operator:wikidata": "Q97495385",
+    "phone": "+1 303 288 3000",
+    "website": "https://www.vhdenver.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 471111248,
+  "center": {
+    "lat": 39.8646015,
+    "lon": -104.9850275
+  },
+  "tags": {
+    "addr:city": "Thornton",
+    "addr:housenumber": "9191",
+    "addr:postcode": "80229",
+    "addr:state": "CO",
+    "addr:street": "Grant Street",
+    "amenity": "hospital",
+    "check_date": "2025-03-28",
+    "emergency": "yes",
+    "gnis:feature_id": "2088082",
+    "healthcare": "hospital",
+    "name": "HCA HealthONE Mountain Ridge",
+    "opening_hours": "24/7",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "phone": "+1 303 451 7800",
+    "website": "https://www.healthonecares.com/locations/mountain-ridge"
+  }
+},
+{
+  "type": "way",
+  "id": 471111250,
+  "center": {
+    "lat": 39.8507829,
+    "lon": -105.0184473
+  },
+  "tags": {
+    "addr:city": "Westminster",
+    "addr:housenumber": "2551",
+    "addr:postcode": "80031",
+    "addr:state": "CO",
+    "addr:street": "West 84th Avenue",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "gnis:feature_id": "181798",
+    "healthcare": "hospital",
+    "name": "CommonSpirit 84th Avenue Emergency Room",
+    "old_name": "Saint Anthony North Hospital",
+    "opening_hours": "24/7",
+    "operator": "CommonSpirit Health",
+    "operator:wikidata": "Q85753582",
+    "phone": "+13034305560",
+    "source": "esri_USDOT_ColoradoOITGIS",
+    "website": "https://www.mountain.commonspirit.org/location/commonspirit-84th-avenue-emergency-room"
+  }
+},
+{
+  "type": "way",
+  "id": 471127988,
+  "center": {
+    "lat": 39.5758126,
+    "lon": -104.9860355
+  },
+  "tags": {
+    "addr:city": "Littleton",
+    "addr:housenumber": "7700",
+    "addr:postcode": "80122",
+    "addr:state": "CO",
+    "addr:street": "South Broadway",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "orthopaedics;cardiology;trauma",
+    "name": "AdventHealth Littleton Hospital",
+    "opening_hours": "24/7",
+    "operator": "AdventHealth",
+    "operator:type": "private_non_profit",
+    "operator:wikidata": "Q3509447",
+    "phone": "+1 303 730 8900",
+    "website": "https://www.adventhealth.com/hospital/adventhealth-littleton/"
+  }
+},
+{
+  "type": "way",
+  "id": 471187495,
+  "center": {
+    "lat": 39.5934737,
+    "lon": -104.8229718
+  },
+  "tags": {
+    "addr:city": "Centennial",
+    "addr:housenumber": "14200",
+    "addr:postcode": "80112",
+    "addr:state": "CO",
+    "addr:street": "East Arapahoe Road",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "gnis:feature_id": "2369962",
+    "healthcare": "hospital",
+    "name": "HCA HealthONE Centennial",
+    "opening_hours": "24/7",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "phone": "+1-303-699-3000",
+    "website": "https://www.healthonecares.com/locations/centennial"
+  }
+},
+{
+  "type": "way",
+  "id": 471339085,
+  "center": {
+    "lat": 39.7392248,
+    "lon": -104.9423673
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1400",
+    "addr:postcode": "80206",
+    "addr:state": "CO",
+    "addr:street": "Jackson Street",
+    "amenity": "hospital",
+    "emergency": "no",
+    "gnis:feature_id": "184937",
+    "healthcare": "hospital",
+    "name": "National Jewish Health",
+    "old_name": "National Jewish Medical and Research Center",
+    "phone": "+1 877 225 5654",
+    "website": "https://www.nationaljewish.org/",
+    "wheelchair": "yes",
+    "wikidata": "Q6973875",
+    "wikipedia": "en:National Jewish Health"
+  }
+},
+{
+  "type": "way",
+  "id": 471352511,
+  "center": {
+    "lat": 39.7272908,
+    "lon": -104.9911650
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "777",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Bannock Street",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "gnis:feature_id": "184894",
+    "healthcare": "hospital",
+    "name": "Denver Health Medical Center",
+    "opening_hours": "24/7",
+    "phone": "+1 303 436 6000",
+    "website": "https://www.denverhealth.org/",
+    "wikidata": "Q3023367",
+    "wikipedia": "en:Denver Health (hospital)"
+  }
+},
+{
+  "type": "way",
+  "id": 471500549,
+  "center": {
+    "lat": 39.7433317,
+    "lon": -105.0358112
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1690",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Meade Street",
+    "amenity": "hospital",
+    "beds": "63",
+    "emergency": "no",
+    "gnis:feature_id": "2369949",
+    "healthcare": "hospital",
+    "name": "HCA HealthONE Sloan's Lake ER",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "phone": "+1 303 264 6900",
+    "website": "https://www.healthonecares.com/locations/sloans-lake-er"
+  }
+},
+{
+  "type": "way",
+  "id": 484306623,
+  "center": {
+    "lat": 39.7144579,
+    "lon": -105.1292145
+  },
+  "tags": {
+    "addr:city": "Lakewood",
+    "addr:housenumber": "11600",
+    "addr:postcode": "80228",
+    "addr:state": "CO",
+    "addr:street": "West 2nd Place",
+    "alt_name": "Centura Health Saint Anthony Medical Campus",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Saint Anthony Hospital",
+    "operator": "CommonSpirit Health",
+    "operator:wikidata": "Q85753582",
+    "phone": "+1-720-321-0000",
+    "source": "Bing",
+    "website": "https://www.mountain.commonspirit.org/location/st-anthony-hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 487897732,
+  "center": {
+    "lat": 39.5571396,
+    "lon": -105.0108748
+  },
+  "tags": {
+    "addr:city": "Highlands Ranch",
+    "addr:housenumber": "1811",
+    "addr:postcode": "80129",
+    "addr:state": "CO",
+    "addr:street": "Plaza Drive",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "paediatrics",
+    "name": "Children's Hospital Colorado South Campus, Highlands Ranch",
+    "opening_hours": "24/7",
+    "operator": "Children’s Hospital Colorado",
+    "phone": "+1 720 478 1234",
+    "urgent_care": "07:00-24:00",
+    "website": "https://www.childrenscolorado.org/your-visit/locations/south-campus/"
+  }
+},
+{
+  "type": "way",
+  "id": 574210759,
+  "center": {
+    "lat": 39.8019453,
+    "lon": -105.4952966
+  },
+  "tags": {
+    "addr:city": "Black Hawk",
+    "addr:housenumber": "221",
+    "addr:postcode": "80422",
+    "addr:state": "CO",
+    "addr:street": "Church Street",
+    "amenity": "police",
+    "building": "yes",
+    "ele": "8402",
+    "gnis:feature_id": "2369856",
+    "name": "City of Black Hawk Police Department",
+    "operator": "City of Black Hawk"
+  }
+},
+{
+  "type": "way",
+  "id": 580881275,
+  "center": {
+    "lat": 39.4047712,
+    "lon": -104.8847722
+  },
+  "tags": {
+    "addr:city": "Castle Rock",
+    "addr:housenumber": "2350",
+    "addr:postcode": "80109",
+    "addr:state": "CO",
+    "addr:street": "Meadows Parkway",
+    "amenity": "hospital",
+    "beds": "50",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "level": "-1",
+    "name": "AdventHealth Castle Rock Hospital",
+    "opening_hours": "24/7",
+    "operator": "AdventHealth",
+    "operator:type": "private",
+    "operator:wikidata": "Q3509447",
+    "phone": "+1-720-455-5000",
+    "website": "https://www.adventhealth.com/hospital/adventhealth-castle-rock"
+  }
+},
+{
+  "type": "way",
+  "id": 580989219,
+  "center": {
+    "lat": 39.6540587,
+    "lon": -104.9783557
+  },
+  "tags": {
+    "addr:city": "Englewood",
+    "addr:housenumber": "3425",
+    "addr:postcode": "80113",
+    "addr:state": "CO",
+    "addr:street": "South Clarkson Street",
+    "amenity": "hospital",
+    "beds": "93",
+    "emergency": "no",
+    "gnis:feature_id": "182324",
+    "healthcare": "hospital",
+    "name": "Craig Hospital",
+    "phone": "+1 303 789 8000",
+    "website": "https://www.craighospital.org/",
+    "wikidata": "Q5181056",
+    "wikipedia": "en:Craig Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 581031260,
+  "center": {
+    "lat": 39.7319764,
+    "lon": -104.9334207
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "4567",
+    "addr:postcode": "80220",
+    "addr:state": "CO",
+    "addr:street": "East 9th Avenue",
+    "alt_name": "HCA HealthONE Medical Center",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "gnis:feature_id": "2369953",
+    "healthcare": "hospital",
+    "name": "HealthOne Rose Medical Center",
+    "old_name": "Rose Medical Center",
+    "opening_hours": "24/7",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "operator:wikipedia": "en:HCA Healthcare",
+    "phone": "+1 303 320 2121",
+    "website": "https://rosemed.com/",
+    "wikidata": "Q7367861",
+    "wikipedia": "en:Rose Medical Center"
+  }
+},
+{
+  "type": "way",
+  "id": 587214791,
+  "center": {
+    "lat": 39.7311127,
+    "lon": -104.8274150
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "900",
+    "addr:postcode": "80011",
+    "addr:state": "CO",
+    "addr:street": "Potomac Street",
+    "alt_name": "Spalding Rehabilitation Hospital",
+    "amenity": "hospital",
+    "beds": "78",
+    "emergency": "no",
+    "gnis:feature_id": "2369954",
+    "healthcare": "hospital",
+    "name": "HealthOne Spalding Rehabilitation Hospital",
+    "operator": "HCA",
+    "operator:wikidata": "Q1630431",
+    "operator:wikipedia": "en:HCA Healthcare",
+    "phone": "+1 303 367 1166",
+    "website": "https://www.spaldingrehab.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 587214808,
+  "center": {
+    "lat": 39.7277090,
+    "lon": -104.8268538
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "700",
+    "addr:postcode": "80011",
+    "addr:state": "CO",
+    "addr:street": "Potomac Street",
+    "amenity": "hospital",
+    "emergency": "no",
+    "gnis:feature_id": "2088751",
+    "healthcare": "hospital",
+    "name": "The Medical Center of Aurora-North Campus",
+    "note": "short stay and outpatient surgery",
+    "operator": "HCA",
+    "operator:wikidata": "Q1630431",
+    "operator:wikipedia": "en:HCA Healthcare",
+    "phone": "+1 303 695 2600",
+    "website": "https://www.auroramed.com/about_us/hospital-campuses/north_campus.htm"
+  }
+},
+{
+  "type": "way",
+  "id": 651640775,
+  "center": {
+    "lat": 39.9105150,
+    "lon": -105.0914500
+  },
+  "tags": {
+    "addr:city": "Broomfield",
+    "addr:housenumber": "11820",
+    "addr:postcode": "80021",
+    "addr:state": "CO",
+    "addr:street": "Destination Drive",
+    "amenity": "hospital",
+    "check_date": "2024-09-24",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "UCHealth Broomfield Hospital",
+    "opening_hours": "24/7",
+    "operator": "UCHealth",
+    "operator:wikidata": "Q30287856",
+    "phone": "+1-303-460-6000",
+    "website": "https://www.uchealth.org/locations/uchealth-broomfield-hospital/"
+  }
+},
+{
+  "type": "way",
+  "id": 667818524,
+  "center": {
+    "lat": 39.7434248,
+    "lon": -104.8298733
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "1700",
+    "addr:postcode": "80045",
+    "addr:state": "CO",
+    "addr:street": "Wheeling Street",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:for": "veteran",
+    "name": "Rocky Mountain Regional VA Medical Center (RMR VAMC)",
+    "operator": "Veterans Health Administration",
+    "operator:short": "VA",
+    "operator:type": "government",
+    "operator:wikidata": "Q6580225",
+    "phone": "+1-303-399-8020",
+    "short_name": "VA",
+    "source": "VA",
+    "website": "https://www.va.gov/eastern-colorado-health-care/locations/rocky-mountain-regional-va-medical-center/"
+  }
+},
+{
+  "type": "way",
+  "id": 668173750,
+  "center": {
+    "lat": 39.7118536,
+    "lon": -104.8135237
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:housenumber": "15001",
+    "addr:postcode": "80012",
+    "addr:state": "CO",
+    "addr:street": "East Alameda Parkway",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Aurora Police Headquarters",
+    "opening_hours": "24/7",
+    "operator": "City of Aurora",
+    "phone": "+1 303-739-6000",
+    "website": "https://www.auroragov.org/residents/public_safety/police"
+  }
+},
+{
+  "type": "way",
+  "id": 668176981,
+  "center": {
+    "lat": 39.7174814,
+    "lon": -104.8255918
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "District 2",
+    "operator": "Aurora Police"
+  }
+},
+{
+  "type": "way",
+  "id": 668177662,
+  "center": {
+    "lat": 39.7173273,
+    "lon": -104.8255195
+  },
+  "tags": {
+    "amenity": "police",
+    "name": "Aurora Police District 2 Station",
+    "operator": "Aurora Police"
+  }
+},
+{
+  "type": "way",
+  "id": 671756752,
+  "center": {
+    "lat": 39.7068655,
+    "lon": -104.7662478
+  },
+  "tags": {
+    "addr:city": "Aurora",
+    "addr:state": "CO",
+    "addr:street": "East Camp Hale Way",
+    "addr:unit": "1028",
+    "amenity": "police",
+    "building": "yes",
+    "name": "460th Security Forces",
+    "ref": "1028"
+  }
+},
+{
+  "type": "way",
+  "id": 671846011,
+  "center": {
+    "lat": 39.7232920,
+    "lon": -104.7730267
+  },
+  "tags": {
+    "addr:unit": "41",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Pass and ID Office",
+    "opening_hours": "Mo-Fr 06:00-14:00; Sa-Su off"
+  }
+},
+{
+  "type": "way",
+  "id": 681166488,
+  "center": {
+    "lat": 39.5799705,
+    "lon": -104.8377339
+  },
+  "tags": {
+    "addr:city": "Centennial",
+    "addr:housenumber": "13101",
+    "addr:postcode": "80112",
+    "addr:state": "CO",
+    "addr:street": "East Broncos Parkway",
+    "amenity": "police",
+    "building": "yes",
+    "ele": "1759",
+    "name": "Arapahoe County Sheriff's Office",
+    "operator": "Arapahoe County"
+  }
+},
+{
+  "type": "way",
+  "id": 699151278,
+  "center": {
+    "lat": 39.5522812,
+    "lon": -105.0046001
+  },
+  "tags": {
+    "addr:city": "Highlands Ranch",
+    "addr:housenumber": "1500",
+    "addr:postcode": "80129",
+    "addr:state": "CO",
+    "addr:street": "Park Central Drive",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "oncology;general;surgery;emergency",
+    "name": "UCHealth Highlands Ranch Hospital",
+    "operator": "UCHealth",
+    "operator:wikidata": "Q30287856",
+    "website": "https://www.uchealth.org/locations/uchealth-highlands-ranch-hospital/"
+  }
+},
+{
+  "type": "way",
+  "id": 762927806,
+  "center": {
+    "lat": 39.6379620,
+    "lon": -104.9574330
+  },
+  "tags": {
+    "addr:city": "Cherry Hills Village",
+    "addr:housenumber": "2460",
+    "addr:postcode": "80113",
+    "addr:state": "CO",
+    "addr:street": "East Quincy Avenue",
+    "amenity": "police",
+    "building": "yes",
+    "ele": "1642",
+    "gnis:feature_id": "2369894",
+    "name": "Cherry Hills Village Police Department",
+    "opening_hours": "Mo-Fr 08:30-16:30",
+    "operator": "Cherry Hills Village",
+    "website": "https://www.cherryhillsvillage.com/293/Department-Information"
+  }
+},
+{
+  "type": "way",
+  "id": 771360893,
+  "center": {
+    "lat": 39.6029679,
+    "lon": -105.0901176
+  },
+  "tags": {
+    "addr:city": "Littleton",
+    "addr:housenumber": "6196",
+    "addr:postcode": "80123",
+    "addr:state": "CO",
+    "addr:street": "South Ammons Way",
+    "amenity": "hospital",
+    "building": "yes",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "emergency",
+    "layer": "1",
+    "name": "HCA HealthONE Southwest ER",
+    "opening_hours": "24/7",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "phone": "+1-303-932 - 6911",
+    "website": "https://www.healthonecares.com/locations/southwest-er"
+  }
+},
+{
+  "type": "way",
+  "id": 785736289,
+  "center": {
+    "lat": 39.8425618,
+    "lon": -104.9233410
+  },
+  "tags": {
+    "addr:city": "Commerce City",
+    "addr:housenumber": "8200",
+    "addr:postcode": "80022",
+    "addr:state": "CO",
+    "addr:street": "Vasquez Boulevard",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Colorado State Patrol Office",
+    "operator": "Colorado State Patrol",
+    "operator:short": "CSP",
+    "operator:wikidata": "Q5148950",
+    "operator:wikipedia": "en:Colorado State Patrol"
+  }
+},
+{
+  "type": "way",
+  "id": 788716024,
+  "center": {
+    "lat": 39.5565522,
+    "lon": -104.8276312
+  },
+  "tags": {
+    "addr:city": "Englewood",
+    "addr:housenumber": "8835",
+    "addr:postcode": "80112",
+    "addr:state": "CO",
+    "addr:street": "American Way",
+    "amenity": "hospital",
+    "beds": "96",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "healthcare:speciality": "psychiatry",
+    "name": "Denver Springs",
+    "phone": "+1 720 744 3813",
+    "website": "https://denversprings.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 802731580,
+  "center": {
+    "lat": 39.5628020,
+    "lon": -104.9079678
+  },
+  "tags": {
+    "addr:city": "Littleton",
+    "addr:housenumber": "8565",
+    "addr:postcode": "80130",
+    "addr:state": "CO",
+    "addr:street": "South Poplar Way",
+    "amenity": "hospital",
+    "beds": "86",
+    "contact:phone": "+1 720 348 2800",
+    "contact:website": "http://www.highlandsbhs.com/",
+    "emergency": "no",
+    "gnis:feature_id": "2085570",
+    "healthcare": "hospital",
+    "healthcare:speciality": "psychiatry",
+    "name": "Highlands Behavioral Health",
+    "old_name": "Columbine Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 810877061,
+  "center": {
+    "lat": 39.7544475,
+    "lon": -105.0017326
+  },
+  "tags": {
+    "amenity": "police",
+    "indoor": "room",
+    "level": "-1"
+  }
+},
+{
+  "type": "way",
+  "id": 814277470,
+  "center": {
+    "lat": 40.1443170,
+    "lon": -104.9378316
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Firestone Police Station & Courtroom"
+  }
+},
+{
+  "type": "way",
+  "id": 814277473,
+  "center": {
+    "lat": 40.1176935,
+    "lon": -104.9386280
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 891114508,
+  "center": {
+    "lat": 39.8154482,
+    "lon": -105.1690177
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1052179780,
+  "center": {
+    "lat": 39.7157178,
+    "lon": -104.7853232
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1072333462,
+  "center": {
+    "lat": 39.7711886,
+    "lon": -104.9230600
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "3921",
+    "addr:postcode": "80207",
+    "addr:state": "CO",
+    "addr:street": "Holly Street",
+    "amenity": "police",
+    "layer": "-1",
+    "name": "Denver Police District 2",
+    "operator": "Denver Police Department"
+  }
+},
+{
+  "type": "way",
+  "id": 1072333463,
+  "center": {
+    "lat": 39.7710229,
+    "lon": -104.9229157
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "3921",
+    "addr:postcode": "80207",
+    "addr:state": "CO",
+    "addr:street": "Holly Street",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Denver Police District 2",
+    "operator": "Denver Police Department"
+  }
+},
+{
+  "type": "way",
+  "id": 1072333464,
+  "center": {
+    "lat": 39.7706347,
+    "lon": -104.9229386
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Sally Port",
+    "operator": "Denver Police Department"
+  }
+},
+{
+  "type": "way",
+  "id": 1079103137,
+  "center": {
+    "lat": 39.5482659,
+    "lon": -104.9968123
+  },
+  "tags": {
+    "addr:city": "Highlands Ranch",
+    "addr:housenumber": "9250",
+    "addr:postcode": "80129",
+    "addr:state": "CO",
+    "addr:street": "Zotos Drive",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Douglas County Sheriff - Highlands Ranch",
+    "operator": "Douglas County Sheriff",
+    "polling_station": "yes",
+    "website": "https://www.dcsheriff.net"
+  }
+},
+{
+  "type": "way",
+  "id": 1150843365,
+  "center": {
+    "lat": 40.0444325,
+    "lon": -105.0564375
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Erie Police Department",
+    "operator": "Erie Police Department"
+  }
+},
+{
+  "type": "way",
+  "id": 1156994776,
+  "center": {
+    "lat": 39.5602848,
+    "lon": -104.8644576
+  },
+  "tags": {
+    "addr:city": "Englewood",
+    "addr:housenumber": "372",
+    "addr:postcode": "80112",
+    "addr:state": "CO",
+    "addr:street": "Inverness Drive South",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "physiatry",
+    "name": "Reunion Rehabilitational Hospital Inverness",
+    "operator": "Reunion Rehabilitation Hospitals",
+    "operator:wikidata": "Q140480128",
+    "website": "https://reunionrehabhospital.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1260486368,
+  "center": {
+    "lat": 39.6516123,
+    "lon": -104.9941674
+  },
+  "tags": {
+    "addr:city": "Englewood",
+    "addr:housenumber": "3615",
+    "addr:postcode": "80110",
+    "addr:state": "CO",
+    "addr:street": "South Elati Street",
+    "amenity": "police",
+    "building": "yes",
+    "emergency": "psap",
+    "name": "Englewood Police Department",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1315644242,
+  "center": {
+    "lat": 39.7455818,
+    "lon": -105.0061506
+  },
+  "tags": {
+    "access": "permissive",
+    "addr:city": "Denver",
+    "addr:country": "US",
+    "addr:housenumber": "900",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Auraria Parkway",
+    "addr:unit": "227",
+    "amenity": "police",
+    "indoor": "room",
+    "level": "1",
+    "name": "Auraria Campus Police Department - Tivoli Substation",
+    "operator": "Auraria Campus Police Department",
+    "phone": "+1-303-556-5000",
+    "ref": "228",
+    "room": "reception",
+    "website": "https://www.ahec.edu/services-departments/police"
+  }
+},
+{
+  "type": "way",
+  "id": 1315792491,
+  "center": {
+    "lat": 39.8588763,
+    "lon": -105.1600680
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Whisper Creek Police Station"
+  }
+},
+{
+  "type": "way",
+  "id": 1343088802,
+  "center": {
+    "lat": 39.7416288,
+    "lon": -105.0094376
+  },
+  "tags": {
+    "access": "permissive",
+    "addr:city": "Denver",
+    "addr:housenumber": "1201",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "5th Street",
+    "addr:unit": "110",
+    "amenity": "police",
+    "indoor": "area",
+    "level": "0",
+    "name": "Auraria Campus Police Department",
+    "opening_hours": "24/7",
+    "operator": "Auraria Higher Education Center",
+    "phone": "+1-303-556-5000",
+    "ref": "110",
+    "website": "https://www.ahec.edu/services-departments/police"
+  }
+},
+{
+  "type": "way",
+  "id": 1357885358,
+  "center": {
+    "lat": 39.7708890,
+    "lon": -105.1460967
+  },
+  "tags": {
+    "addr:city": "Wheat Ridge",
+    "addr:housenumber": "12911",
+    "addr:postcode": "80401",
+    "addr:state": "CO",
+    "addr:street": "West 40th Avenue",
+    "alt_name": "Intermountain Health Lutheran Medical Center",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Lutheran Hospital",
+    "opening_hours": "24/7",
+    "operator": "Intermountain Healthcare",
+    "operator:type": "private",
+    "operator:wikidata": "Q6047563",
+    "phone": "+1-303-425-4500",
+    "website": "https://intermountainhealthcare.org/locations/intermountain-health-lutheran-hospital",
+    "wikidata": "Q5419993",
+    "wikipedia": "en:Lutheran Medical Center (Colorado)"
+  }
+},
+{
+  "type": "way",
+  "id": 1421285994,
+  "center": {
+    "lat": 39.4053575,
+    "lon": -104.8838032
+  },
+  "tags": {
+    "access": "permissive",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "indoor": "area",
+    "level": "0",
+    "name": "AdventHealth Castle Rock Emergency Department",
+    "operator": "AdventHealth",
+    "operator:type": "private",
+    "operator:wikidata": "Q3509447"
+  }
+},
+{
+  "type": "relation",
+  "id": 8095094,
+  "center": {
+    "lat": 39.7471526,
+    "lon": -104.9665996
+  },
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "1719",
+    "addr:postcode": "80218",
+    "addr:state": "CO",
+    "addr:street": "East 19th Avenue",
+    "amenity": "hospital",
+    "building": "hospital",
+    "building:colour": "#f5deb3",
+    "building:levels": "5",
+    "emergency": "yes",
+    "gnis:feature_id": "184907",
+    "healthcare": "hospital",
+    "name": "HCA HealthONE Presbyterian St. Luke's",
+    "opening_hours": "24/7",
+    "operator": "HCA",
+    "operator:type": "private",
+    "operator:wikidata": "Q1630431",
+    "phone": "+1-303-839-6000",
+    "roof:colour": "#8B7D6B",
+    "type": "multipolygon",
+    "website": "https://www.healthonecares.com/locations/presbyterian-st-lukes",
+    "wikidata": "Q7240717",
+    "wikipedia": "en:St. Luke's Medical Center (Denver)"
+  }
+},
+{
+  "type": "relation",
+  "id": 15437616,
+  "center": {
+    "lat": 39.9352820,
+    "lon": -104.9016396
+  },
+  "tags": {
+    "addr:city": "Thornton",
+    "addr:housenumber": "13150",
+    "addr:postcode": "80602",
+    "addr:state": "CO",
+    "addr:street": "Quebec Street",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Fossil Ridge Public Safety Center",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,26 @@
+# Vigil Tactical — Garmin fēnix 8 Watch Face (Connect IQ)
+
+A private, zero-cloud Garmin Connect IQ watch face built for all **Garmin fēnix 8** models (`fenix843mm`, `fenix847mm` 47/51mm AMOLED, `fenix8solar47mm`, `fenix8solar51mm`).
+
+## How It Works (100% Local Phone-to-Watch, Zero Google / Cloud)
+1. In the **Vigil** Android app, go to **Settings → Garmin Fenix 8 Watch Face & Bridge** and turn on **Local Phone-to-Watch Bridge**.
+   - Vigil opens a strictly local read-only loopback server on `http://127.0.0.1:8765/vigil.json` (never exposed to Wi-Fi or the internet).
+   - Tip: Enable **Persistent Status Notification** in Vigil Settings if you want the bridge to stay active while your phone screen is locked.
+2. Every 5 minutes (configurable up to 60 min in Connect IQ settings), this watch face runs a Connect IQ background temporal event that pulls `http://127.0.0.1:8765/vigil.json` through Garmin Connect Mobile on your Android phone.
+3. Displays:
+   - **270° Threat Posture Arc** & numeric Vigil Risk Score (`0–100`) colored by severity
+   - **BLE Counter-Tracking Alert** override whenever Vigil detects a suspected tracker
+   - **Active Sector**, **Temperature**, **Wind / Gusts**, **US AQI** (or watch barometer fallback when offline)
+   - **Top Active Alert** (when Moderate+) or **Next Sunrise / Sunset Countdown**
+   - **Fenix 8 AMOLED Burn-In Safe AOD** sleep screen (`onEnterSleep`)
+
+## Build & Sideload to Your fēnix 8
+1. Install the free **Garmin Connect IQ SDK Manager** and the **Monkey C** VS Code extension (`garmin.monkey-c`).
+2. Generate a Developer Key (`Monkey C: Generate a Developer Key`) in VS Code if you haven't already.
+3. Open this `garmin-fenix8-watchface` folder in VS Code.
+4. Press `Ctrl+Shift+P` → **`Monkey C: Build for Device`** and pick your exact fēnix 8 model:
+   - **fēnix 8 AMOLED 47mm or 51mm**: `fenix847mm`
+   - **fēnix 8 AMOLED 43mm**: `fenix843mm`
+   - **fēnix 8 Solar 47mm**: `fenix8solar47mm`
+   - **fēnix 8 Solar 51mm**: `fenix8solar51mm`
+5. Connect your fēnix 8 via USB and copy the generated `.prg` file from `bin/` into your watch's `GARMIN/APPS/` folder (or test live in the Connect IQ Simulator with `F5`).
