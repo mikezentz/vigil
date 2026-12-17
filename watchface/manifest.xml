@@ -7,7 +7,7 @@
         minApiLevel="5.0.0"
         name="@Strings.AppName"
         type="watchface"
-        version="1.0.0">
+        version="1.0.3">
 
         <iq:products>
             <!-- Garmin fenix 8 AMOLED (43mm, 47mm, 51mm) -->
@@ -21,6 +21,7 @@
         <iq:permissions>
             <iq:uses-permission id="Background"/>
             <iq:uses-permission id="Communications"/>
+            <iq:uses-permission id="Positioning"/>
             <iq:uses-permission id="SensorHistory"/>
         </iq:permissions>
 

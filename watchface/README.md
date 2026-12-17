@@ -10,14 +10,18 @@ A private, zero-cloud Garmin Connect IQ watch face built for all **Garmin fēnix
 3. Displays:
    - **270° Threat Posture Arc** & numeric Vigil Risk Score (`0–100`) colored by severity
    - **BLE Counter-Tracking Alert** override whenever Vigil detects a suspected tracker
-   - **Active Sector**, **Temperature**, **Wind / Gusts**, **US AQI** (or watch barometer fallback when offline)
-   - **Top Active Alert** (when Moderate+) or **Next Sunrise / Sunset Countdown**
+   - **GPS Coordinates / Active Sector** line — watch's own last GPS fix when it's the newest, else the phone's sector/coords
+   - **Temperature**, **Wind / Gusts**, **US AQI** (or watch barometer pressure when AQI is unavailable)
+   - **Urgent Lightning Strike** ticker override (strike within 10 mi in the last 30 min), else **Top Active Alert** (when Moderate+) or **Next Sunrise / Sunset Countdown** computed on-watch
+   - **Footer**: watch elevation + 3-hour barometric pressure change; sync status shown after 60 minutes without a successful sync or when the phone's own data is over 60 minutes old
    - **Fenix 8 AMOLED Burn-In Safe AOD** sleep screen (`onEnterSleep`)
+   - **Watch-sourced rows**: time/date, battery, heart rate, elevation, baro trend, pressure, coordinates, sunrise/sunset
+   - **Phone-sourced rows**: temperature, wind, AQI, alerts, score, lightning, BLE tracker
 
 ## Build & Sideload to Your fēnix 8
 1. Install the free **Garmin Connect IQ SDK Manager** and the **Monkey C** VS Code extension (`garmin.monkey-c`).
 2. Generate a Developer Key (`Monkey C: Generate a Developer Key`) in VS Code if you haven't already.
-3. Open this `garmin-fenix8-watchface` folder in VS Code.
+3. Open this `watchface` folder in VS Code.
 4. Press `Ctrl+Shift+P` → **`Monkey C: Build for Device`** and pick your exact fēnix 8 model:
    - **fēnix 8 AMOLED 47mm or 51mm**: `fenix847mm`
    - **fēnix 8 AMOLED 43mm**: `fenix843mm`

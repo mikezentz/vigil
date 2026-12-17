@@ -241,7 +241,7 @@ fun GarminFenix8BridgeCard(
             }
 
             Text(
-                text = "Connect IQ Setup: Export this project, open the garmin-fenix8-watchface folder in VS Code with Garmin Monkey C, build for fenix843mm / fenix847mm / fenix8solar47mm / fenix8solar51mm, and sideload to GARMIN/APPS/. Enable Persistent Status Notification above if you want the bridge active while your screen is locked.",
+                text = "Connect IQ Setup: Export this project, open the watchface folder in VS Code with Garmin Monkey C, build for fenix843mm / fenix847mm / fenix8solar47mm / fenix8solar51mm, and sideload to GARMIN/APPS/. Enable Persistent Status Notification above if you want the bridge active while your screen is locked.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
