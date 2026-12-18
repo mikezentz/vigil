@@ -80,6 +80,16 @@ object OutlookInputs {
         return listOf(c.weatherCode) + c.hourlyForecast.drop(1).take(6).map { it.weatherCode }
     }
 
+    /**
+     * Hourly cloud cover forecast in percent for the watch payload ("cc"): this hour, then
+     * the next six. The watch averages neighbouring hours to judge the sky now and later.
+     */
+    fun cloudSeries(conditions: LocalConditions?): List<Int>? {
+        val c = conditions ?: return null
+        return c.hourlyForecast.take(7).map { it.cloudCoverPercent ?: return null }
+            .takeIf { it.isNotEmpty() }
+    }
+
     private fun r1(v: Double) = (v * 10.0).roundToInt() / 10.0
     private fun r2(v: Double) = (v * 100.0).roundToInt() / 100.0
 }

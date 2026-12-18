@@ -126,10 +126,18 @@ def compute(i):
     if r_now <= 0 and p6 >= ONSET_THRESHOLD:
         onset = 2 if p6 >= ONSET_SOON else 3
 
-    # 6. Sky
-    c_h = [clamp(c, 0.0, 1.0)]
-    for h in range(1, 7):
-        c_h.append(clamp(c - 0.1 * rate * h, 0.0, 1.0))
+    # 6. Sky: the phone's hourly cloud forecast (cc: this hour .. +6 h, 0..1), averaged
+    # over neighbouring hours so a one-hour dip in the model does not flip the category.
+    # Without it the sky is assumed unchanged (pressure alone predicted sky badly).
+    cc = [clamp(x, 0.0, 1.0) for x in (i.get("cc") or [])]
+    if cc:
+        now_vals = [clamp(c, 0.0, 1.0)] + cc[0:3]
+        c_h = [sum(now_vals) / len(now_vals)]
+        for h in range(1, 7):
+            win = cc[h - 1:h + 2]
+            c_h.append(sum(win) / len(win) if win else c_h[-1])
+    else:
+        c_h = [clamp(c, 0.0, 1.0)] * 7
 
     fog = [dark and v < 2.0 and (t_h[h] - td_h[h]) < 1.0 for h in range(0, 7)]
     wind_up = abs(3.0 * rate) >= 3.0
@@ -274,8 +282,14 @@ CASES = [
     case("fog_later", T=5.0, Td=2.5, V=1.0, C=0.2, C24=0.2, dark=True, ps=1030.0, ps3=1030.0,
          theta=0.0, Th=[5.0, 4.0, 3.0, 2.0, 1.0, 0.5, 0.0]),
     case("wind_increasing_rise", C=0.1, C24=0.1, ps=1032.0, ps3=1028.5, theta=0.0),
-    case("clouds_arriving", C=0.45, ps=1030.0, ps3=1031.8, theta=0.0, b=0.03),
-    case("clearing_sky", C=0.5, ps=1030.0, ps3=1027.6, theta=0.0),
+    case("clouds_arriving", C=0.3, ps=1030.0, ps3=1030.0, b=0.03,
+         cc=[0.3, 0.3, 0.4, 0.9, 1.0, 1.0, 1.0]),
+    case("clearing_sky", C=0.9, C24=0.9, ps=1030.0, ps3=1030.0, b=0.03,
+         cc=[0.9, 0.9, 0.8, 0.3, 0.1, 0.0, 0.0]),
+    case("no_cloud_forecast_no_sky_change", C=0.45, ps=1030.0, ps3=1031.8, b=0.03),
+    case("one_hour_dip_stays_cloudy", C=0.38, C24=1.0, ps=1024.0, ps3=1026.8, b=0.03,
+         cc=[1.0, 0.28, 1.0, 1.0, 1.0, 1.0, 0.68]),
+    case("short_cloud_forecast", C=0.2, C24=0.2, ps=1030.0, ps3=1030.0, cc=[0.2, 0.9]),
     case("storm_now", ltD=9.0, ltV=0.0),
     case("storm_approaching", ltD=45.0, ltV=18.0),
     case("storm_receding", ltD=45.0, ltV=-10.0),
@@ -325,8 +339,8 @@ CASES = [
          gust=10.0),
     case("moderate_chance_by_humidity", Td=9.0, C=0.95, C24=0.6, ps=1008.0, ps3=1008.6, b=0.2),
     case("night_lowers_chance", Td=9.0, C=0.95, C24=0.6, ps=1008.0, ps3=1008.6, b=0.2, dark=True),
-    case("multi_freeze_and_clouds", T=2.0, Td=-3.0, C=0.45, ps=1030.0, ps3=1031.8, theta=0.0,
-         b=0.03, Th=[5.0, 4.0, 3.0, 2.0, 1.0, 0.0, -1.0]),
+    case("multi_freeze_and_clouds", T=2.0, Td=-3.0, C=0.3, ps=1030.0, ps3=1030.0,
+         b=0.03, Th=[5.0, 4.0, 3.0, 2.0, 1.0, 0.0, -1.0], cc=[0.3, 0.3, 0.4, 0.9, 1.0, 1.0, 1.0]),
 ]
 
 if __name__ == "__main__":

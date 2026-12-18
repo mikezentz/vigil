@@ -34,7 +34,7 @@ interface OpenMeteoForecastApi {
         @Query("current") current: String =
             "temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,is_day,precipitation,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
         @Query("hourly") hourly: String =
-            "temperature_2m,precipitation_probability,weather_code,wind_speed_10m,visibility,uv_index",
+            "temperature_2m,precipitation_probability,weather_code,wind_speed_10m,visibility,uv_index,cloud_cover",
         @Query("daily") daily: String =
             "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max",
         @Query("forecast_hours") forecastHours: Int = 12,

@@ -828,6 +828,18 @@ class VigilWatchView extends WatchUi.WatchFace {
                 inp["wc"] = (wcv as Array).slice(skip, null);
             }
         }
+        // Hourly cloud cover forecast (percent), same indexing as the weather codes.
+        var ccv = (vigil as Dictionary)["cc"];
+        if (ccv instanceof Array) {
+            var ccSkip = (ts > 0 && now > ts) ? (now - ts) / 3600 : 0;
+            var ccOut = [];
+            for (var ci = ccSkip; ci < (ccv as Array).size(); ci++) {
+                ccOut.add(getNum((ccv as Array)[ci], 0.0) / 100.0);
+            }
+            if (ccOut.size() > 0) {
+                inp["cc"] = ccOut;
+            }
+        }
         try {
             var res = VigilForecast.compute(inp);
             _fcLines = res["lines"] as Array;

@@ -132,6 +132,7 @@ object GarminWatchPayloadBuilder {
         OutlookInputs.payloadArray(cond, snapshot.location.latitude)?.let {
             map["fx"] = it
             OutlookInputs.weatherCodes(cond)?.let { codes -> map["wc"] = codes }
+            OutlookInputs.cloudSeries(cond)?.let { clouds -> map["cc"] = clouds }
         }
         return mapAdapter.toJson(map)
     }

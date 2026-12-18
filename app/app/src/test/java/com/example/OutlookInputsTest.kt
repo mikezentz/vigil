@@ -179,5 +179,40 @@ class OutlookInputsTest {
         )
         assertFalse(without.contains("\"fx\""))
         assertFalse(without.contains("\"wc\""))
+        assertFalse(without.contains("\"cc\""))
+    }
+
+    @Test
+    fun `hourly cloud forecast is mapped and sent to the watch as cc`() {
+        val response = OpenMeteoForecastResponse(
+            current = CurrentWeatherDto(temperature2m = 3.0, cloudCover = 38, weatherCode = 1),
+            hourly = com.example.data.remote.dto.HourlyWeatherDto(
+                time = (16..27).map { "2026-12-17T%02d:00".format(it % 24) },
+                cloudCover = listOf(100, 28, 100, 100, 100, 100, 68, 50, 40, 30, 20, 10)
+            )
+        )
+        val mapped = RemoteMappers.mapConditions(response, null, null, 1_000L)!!
+        assertEquals(28, mapped.hourlyForecast[1].cloudCoverPercent)
+        assertEquals(listOf(100, 28, 100, 100, 100, 100, 68), OutlookInputs.cloudSeries(mapped))
+
+        val json = GarminWatchPayloadBuilder.buildPayloadJson(
+            SituationalSnapshot(
+                location = LocationPoint(39.7392, -104.9903, "GPS", isDeviceGps = true),
+                radiusKm = 150,
+                conditions = mapped.copy(outlookHistory = history),
+                hazards = emptyList(),
+                overallThreatLevel = ThreatSeverity.NORMAL,
+                threatScore = 6,
+                feedStatuses = emptyList(),
+                isFromOfflineCache = false,
+                lastSyncedEpochMs = 1_797_500_000_000L
+            ),
+            true, 0, 1_797_500_000_000L
+        )
+        assertTrue(json, json.contains("\"cc\":[100,28,100,100,100,100,68]"))
+
+        // No hourly cloud data (e.g. NWS station fallback): cc is left out
+        assertNull(OutlookInputs.cloudSeries(conditions(history)))
+        assertNull(OutlookInputs.cloudSeries(null))
     }
 }

@@ -228,11 +228,47 @@ module VigilForecast {
             onset = (p6 >= ONSET_SOON) ? 2 : 3;
         }
 
-        // 6. Sky
+        // 6. Sky: the phone's hourly cloud forecast (cc: this hour .. +6 h, 0..1), averaged
+        // over neighbouring hours so a one-hour dip in the model does not flip the category.
+        // Without it the sky is assumed unchanged (pressure alone predicted sky badly).
         var cH = new [7];
-        cH[0] = clampD(c, 0.0d, 1.0d);
-        for (var h = 1; h < 7; h++) {
-            cH[h] = clampD(c - 0.1d * rate * h, 0.0d, 1.0d);
+        var cNow = clampD(c, 0.0d, 1.0d);
+        var ccRaw = inp["cc"];
+        var ccN = (ccRaw instanceof Array) ? (ccRaw as Array).size() : 0;
+        if (ccN > 0) {
+            var cc = new [ccN];
+            for (var j = 0; j < ccN; j++) {
+                var cv2 = (ccRaw as Array)[j];
+                var cd = cNow;
+                if (cv2 instanceof Double) {
+                    cd = cv2 as Double;
+                } else if (cv2 instanceof Float) {
+                    cd = (cv2 as Float).toDouble();
+                } else if (cv2 instanceof Number) {
+                    cd = (cv2 as Number).toDouble();
+                }
+                cc[j] = clampD(cd, 0.0d, 1.0d);
+            }
+            var sum0 = cNow;
+            var n0 = 1;
+            for (var j = 0; j < 3 && j < ccN; j++) {
+                sum0 += cc[j] as Double;
+                n0 += 1;
+            }
+            cH[0] = sum0 / n0;
+            for (var h = 1; h < 7; h++) {
+                var sumH = 0.0d;
+                var nH = 0;
+                for (var j = h - 1; j <= h + 1 && j < ccN; j++) {
+                    sumH += cc[j] as Double;
+                    nH += 1;
+                }
+                cH[h] = (nH > 0) ? sumH / nH : (cH[h - 1] as Double);
+            }
+        } else {
+            for (var h = 0; h < 7; h++) {
+                cH[h] = cNow;
+            }
         }
 
         var calmDark = dark && v < 2.0d;

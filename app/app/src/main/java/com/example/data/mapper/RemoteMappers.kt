@@ -57,6 +57,7 @@ object RemoteMappers {
         val codes = hourly?.weatherCode.orEmpty()
         val visibilities = hourly?.visibility.orEmpty()
         val uvs = hourly?.uvIndex.orEmpty()
+        val clouds = hourly?.cloudCover.orEmpty()
 
         val hourlyPoints = times.indices.take(12).map { i ->
             val iso = times[i]
@@ -68,7 +69,8 @@ object RemoteMappers {
                 precipitationProbability = precipProbs.getOrNull(i) ?: 0,
                 windSpeedKmh = winds.getOrNull(i) ?: 0.0,
                 weatherCode = codes.getOrNull(i) ?: (cur.weatherCode ?: 0),
-                uvIndex = uvs.getOrNull(i)
+                uvIndex = uvs.getOrNull(i),
+                cloudCoverPercent = clouds.getOrNull(i)
             )
         }
 

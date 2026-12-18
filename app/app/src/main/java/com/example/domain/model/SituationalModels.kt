@@ -151,7 +151,8 @@ data class HourlyConditionPoint(
     val precipitationProbability: Int,
     val windSpeedKmh: Double,
     val weatherCode: Int,
-    val uvIndex: Double?
+    val uvIndex: Double?,
+    val cloudCoverPercent: Int? = null
 )
 
 data class DailyConditionPoint(

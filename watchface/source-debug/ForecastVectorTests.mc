@@ -143,14 +143,32 @@ module ForecastVectorTests {
 
     (:test)
     function clouds_arriving(logger as Logger) as Boolean {
-        return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.45d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1031.8d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLOUDS IN 3HRS", 0.0241d, 0, 1030.0d, -0.6d);
+        return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1030.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "cc" => [0.3d, 0.3d, 0.4d, 0.9d, 1.0d, 1.0d, 1.0d]},
+            "CLOUDS IN 3HRS", 0.0214d, 0, 1030.0d, 0.0d);
     }
 
     (:test)
     function clearing_sky(logger as Logger) as Boolean {
-        return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.5d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1027.6d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLEARING IN 4HRS", 0.0525d, 0, 1030.0d, 0.8d);
+        return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.9d, "r" => 0.0d, "C24" => 0.9d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1030.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "cc" => [0.9d, 0.9d, 0.8d, 0.3d, 0.1d, 0.0d, 0.0d]},
+            "CLEARING IN 4HRS", 0.0556d, 0, 1030.0d, 0.0d);
+    }
+
+    (:test)
+    function no_cloud_forecast_no_sky_change(logger as Logger) as Boolean {
+        return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.45d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1031.8d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
+            "PARTLY CLOUDY", 0.0241d, 0, 1030.0d, -0.6d);
+    }
+
+    (:test)
+    function one_hour_dip_stays_cloudy(logger as Logger) as Boolean {
+        return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.38d, "r" => 0.0d, "C24" => 1.0d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1024.0d, "ps3" => 1026.8d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "cc" => [1.0d, 0.28d, 1.0d, 1.0d, 1.0d, 1.0d, 0.68d]},
+            "CLOUDY", 0.0309d, 0, 1024.0d, -0.933d);
+    }
+
+    (:test)
+    function short_cloud_forecast(logger as Logger) as Boolean {
+        return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.2d, "r" => 0.0d, "C24" => 0.2d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1030.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "cc" => [0.2d, 0.9d]},
+            "CLOUDS IN 2HRS", 0.0291d, 0, 1030.0d, 0.0d);
     }
 
     (:test)
@@ -204,7 +222,7 @@ module ForecastVectorTests {
     (:test)
     function northern_summer_rise(logger as Logger) as Boolean {
         return check(logger, {"T" => 10.0d, "Td" => 4.0d, "V" => 3.0d, "theta" => 315.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d], "b" => 0.09d, "dark" => false, "south" => false, "month" => 7.0d, "ps" => 1015.0d, "ps3" => 1013.5d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "CLEARING IN 2HRS", 0.0736d, 0, 1015.0d, 0.5d);
+            "PARTLY CLOUDY", 0.0736d, 0, 1015.0d, 0.5d);
     }
 
     (:test)
@@ -359,7 +377,7 @@ module ForecastVectorTests {
 
     (:test)
     function multi_freeze_and_clouds(logger as Logger) as Boolean {
-        return check(logger, {"T" => 2.0d, "Td" => -3.0d, "V" => 3.0d, "theta" => 0.0d, "C" => 0.45d, "r" => 0.0d, "C24" => 0.4d, "Th" => [5.0d, 4.0d, 3.0d, 2.0d, 1.0d, 0.0d, -1.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1031.8d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d},
-            "FREEZING IN 3HRS|CLOUDS IN 3HRS", 0.0193d, 0, 1030.0d, -0.6d);
+        return check(logger, {"T" => 2.0d, "Td" => -3.0d, "V" => 3.0d, "theta" => 270.0d, "C" => 0.3d, "r" => 0.0d, "C24" => 0.4d, "Th" => [5.0d, 4.0d, 3.0d, 2.0d, 1.0d, 0.0d, -1.0d], "b" => 0.03d, "dark" => false, "south" => false, "month" => 12.0d, "ps" => 1030.0d, "ps3" => 1030.0d, "z" => 0.0d, "z3" => 0.0d, "ltD" => -1.0d, "ltV" => 0.0d, "cc" => [0.3d, 0.3d, 0.4d, 0.9d, 1.0d, 1.0d, 1.0d]},
+            "FREEZING IN 3HRS|CLOUDS IN 3HRS", 0.0171d, 0, 1030.0d, 0.0d);
     }
 }
